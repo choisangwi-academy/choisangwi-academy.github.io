@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>최상위학원 (최상위 영수학원) · 서초 중·고등 내신·수능 전문</title>
-<meta name="description" content="서초동 15년 한자리 최상위학원(최상위 영수학원). 서일중·서운중·서초고·반포고·서울고·상문고·세화고 내신·수능 국어·영어·수학·과학·사회·역사 전 과목 원스톱. 꼼꼼한 관리와 무한보충, 1회 무료 체험수업 후 결정하세요. 상담 02-537-4784 / 010-5390-5714">
-<meta name="keywords" content="최상위 영수학원, 최상위학원, 서초동 학원, 서일중, 서운중, 서초고, 반포고, 서울고, 상문고, 세화고, 세화여고, 영어, 수학, 국어, 과학, 사회, 역사, 내신, 수능">
+<meta name="description" content="서초동 15년 한자리 최상위학원(최상위 영수학원). 원명초·서초초·서일중·서운중·반포고·서초고·서울고·상문고·세화고·세화여고·양재고 내신·수능 국어·영어·수학·과학·사회·역사 전 과목 원스톱. 예비중1·예비고1 집중 특강반, 꼼꼼한 관리와 무한보충, 1회 무료 체험수업 후 결정하세요. 상담 02-537-4784 / 010-5390-5714">
+<meta name="keywords" content="최상위 영수학원, 최상위학원, 서초동 학원, 원명초, 서초초, 서일중, 서운중, 서초고, 반포고, 서울고, 상문고, 세화고, 세화여고, 양재고, 예비중1, 예비고1, 특강반, 영어, 수학, 국어, 과학, 사회, 역사, 내신, 수능">
 <link rel="canonical" href="https://choisangwi.co.kr/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="최상위학원 (최상위 영수학원) · 서초 중·고등 내신·수능 전문">
@@ -797,6 +797,318 @@ section {
   height: 18px;
   flex: 0 0 auto;
 }
+
+/* HONOR HALL — 15년 명예의 전당 */
+.hall {
+  padding: 26px 0 6px;
+}
+
+.hall-panel {
+  background: #FFFFFF;
+  border: 2px solid var(--navy);
+  border-radius: 22px;
+  padding: 24px 14px 16px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hall-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 35%, var(--royal) 70%, var(--emerald) 100%);
+}
+
+.hall-head {
+  text-align: center;
+  margin: 4px 0 14px;
+}
+
+.hall-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.hall-title {
+  font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 5.4vw, 34px);
+  line-height: 1.22;
+  margin: 0 0 8px;
+  color: var(--navy);
+  word-break: keep-all;
+}
+
+.hall-title .hl {
+  color: var(--gold-text);
+}
+
+.hall-desc {
+  margin: 0 auto;
+  max-width: 740px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.hall-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .hall-grid {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: stretch;
+  }
+}
+
+.hall-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.hall-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  object-fit: cover;
+  background: #E2E8F0;
+}
+
+.hall-card figcaption {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.hall-card figcaption strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.hall-card figcaption span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  word-break: keep-all;
+}
+
+.hall-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.hall-pill {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--tint-blue);
+  color: var(--royal);
+  line-height: 1.35;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.hall-pill.p-gold {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: var(--gold-text);
+}
+
+.hall-pill.p-green {
+  background: var(--emerald-bg);
+  border-color: #A7F3D0;
+  color: var(--emerald);
+}
+
+/* PREP — 예비중1 · 예비고1 집중 특강반 */
+.prep {
+  padding: 26px 0 4px;
+}
+
+.prep-panel {
+  background: #FFFFFF;
+  border: 2px solid var(--royal);
+  border-radius: 22px;
+  padding: 24px 14px 18px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.prep-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--royal), var(--gold));
+}
+
+.prep-head {
+  text-align: center;
+  margin: 4px 0 14px;
+}
+
+.prep-tag {
+  display: inline-block;
+  background: var(--gold-text);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 13px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.prep-head .sec-title {
+  margin-bottom: 6px;
+}
+
+.prep-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .prep-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.prep-card {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prep-card-high {
+  background: #FFFBEB;
+  border-color: var(--gold);
+}
+
+.prep-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.prep-grade {
+  display: inline-block;
+  background: var(--royal);
+  color: #FFFFFF;
+  font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  padding: 6px 13px;
+  border-radius: 10px;
+}
+
+.prep-card-high .prep-grade {
+  background: var(--gold-text);
+}
+
+.prep-target {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.prep-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.prep-points li {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+
+.prep-points li::before {
+  content: "✓ ";
+  color: var(--royal);
+  font-weight: 800;
+}
+
+.prep-card-high .prep-points li::before {
+  color: var(--gold-text);
+}
+
+.prep-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+.pick-chip.prep-chip {
+  border-color: var(--gold);
+  background: #FFFBEB;
+  color: var(--gold-text);
+  font-weight: 800;
+}
+
+.pick-chip.prep-chip.selected {
+  background: var(--gold-text);
+  border-color: var(--gold-text);
+  color: #FFFFFF;
+}
+
+.grade-hint {
+  margin: -6px 0 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--gold-text);
+}
 </style>
 </head>
 <body>
@@ -853,6 +1165,79 @@ section {
 </header>
 
 <main class="wrap">
+  <!-- 15년 명예의 전당 (첫 화면 상단) -->
+  <section class="hall" id="hall">
+    <div class="hall-panel">
+      <div class="hall-head">
+        <span class="hall-badge">🏆 15년 명예의 전당</span>
+        <h2 class="hall-title">합격과 100점으로 쌓인 <span class="hl">15년 실적</span></h2>
+        <p class="hall-desc">2011년부터 2023년까지 서초동 한자리에서 쌓아온 최상위학원의 실제 벽면입니다.</p>
+      </div>
+
+      <div class="hall-grid">
+        <figure class="hall-card">
+          <img src="hall-scores.jpg" alt="2011~2023 수능 1등급 및 전국모고 1등급·100점 배출 벽면" loading="eager">
+          <figcaption>
+            <strong>2011~2023 수능·전국모고 1등급 &amp; 100점</strong>
+            <span>수능 1등급·전국모고 1등급·100점 다수 배출</span>
+          </figcaption>
+        </figure>
+        <figure class="hall-card">
+          <img src="hall-admissions.jpg" alt="의대·서울대·연세대·고려대·서강대·한양대·이화여대 및 특목고 합격·내신 100점 배출 벽면" loading="eager">
+          <figcaption>
+            <strong>의대·서울대·연세대·고려대·서강대·한양대·이화여대</strong>
+            <span>민사고·하나고·대원외고·한성과고·영재고·이화외고·한영외고 합격 · 내신 100점</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="hall-summary">
+        <span class="hall-pill p-gold">2011~2023 수능·전국모고 1등급 및 100점 다수 배출</span>
+        <span class="hall-pill">의대(고대의대·가천의대) · 서울대·연세대·고려대·서강대·한양대·이화여대</span>
+        <span class="hall-pill p-green">민사고·하나고·대원외고·한성과고·영재고·이화외고·한영외고</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 예비중1 · 예비고1 집중 특강반 -->
+  <section class="prep" id="prep">
+    <div class="prep-panel">
+      <div class="prep-head">
+        <span class="prep-tag">겨울방학 집중 선행</span>
+        <h2 class="sec-title">예비중1 · 예비고1 집중 특강반</h2>
+        <p class="sec-desc">초6·중3 졸업생을 위한 겨울방학 집중 특강 — 중학교 첫 시험 100점, 고등 첫 내신 1등급을 미리 잡습니다.</p>
+      </div>
+
+      <div class="prep-grid">
+        <article class="prep-card">
+          <div class="prep-card-head">
+            <span class="prep-grade">예비중1 특강반</span>
+            <span class="prep-target">원명초·서초초 등 초6 졸업생 대상</span>
+          </div>
+          <ul class="prep-points">
+            <li>중등 내신 영문법 · 수학 개념 선행</li>
+            <li>서일중 · 서운중 기출 스타일 적응</li>
+            <li>무한보충으로 중학교 첫 시험 100점 대비</li>
+          </ul>
+          <a class="btn btn-outline prep-btn" href="#trial" data-prep="예비중1">예비중1 무료 체험수업 신청</a>
+        </article>
+
+        <article class="prep-card prep-card-high">
+          <div class="prep-card-head">
+            <span class="prep-grade">예비고1 특강반</span>
+            <span class="prep-target">중3 졸업생 대상</span>
+          </div>
+          <ul class="prep-points">
+            <li>고등 내신·수능 국·영·수·통합과학·통합사회·한국사 전 과목 집중 선행</li>
+            <li>서초·반포권 고등학교(서초고·반포고·서울고·상문고·세화고·양재고) 내신 1등급 대비</li>
+            <li>1:1 질문 · 오답 무한보충으로 고등 첫 시험 완벽 대비</li>
+          </ul>
+          <a class="btn btn-gold prep-btn" href="#trial" data-prep="예비고1">예비고1 무료 체험수업 신청</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- 성적 향상 분위기 & 실제 후기 -->
   <section>
     <div class="sec-head">
@@ -981,6 +1366,8 @@ section {
       <h3 style="margin:0 0 4px; font-size:16px; font-weight:800;">서초 · 반포 주요 학교별 내신 완벽 대비</h3>
       <p style="margin:0; font-size:13.5px; color:var(--text-muted);">각 학교 교과서와 기출 경향에 맞춰 반을 운영합니다.</p>
       <div class="school-list">
+        <span class="school-pill">원명초</span>
+        <span class="school-pill">서초초</span>
         <span class="school-pill">서일중</span>
         <span class="school-pill">서운중</span>
         <span class="school-pill">반포고</span>
@@ -989,7 +1376,7 @@ section {
         <span class="school-pill">상문고</span>
         <span class="school-pill">세화고</span>
         <span class="school-pill">세화여고</span>
-        <span class="school-pill">원명 · 양재고(국어)</span>
+        <span class="school-pill">양재고</span>
       </div>
     </div>
   </section>
@@ -1015,13 +1402,16 @@ section {
         <div class="picker-box">
           <span class="picker-label">1. 학생 학년을 골라보세요</span>
           <div class="chip-group" id="grade-group">
-            <button type="button" class="pick-chip" data-grade="예비중1·중1">예비중1·중1</button>
+            <button type="button" class="pick-chip prep-chip" data-grade="예비중1">예비중1</button>
+            <button type="button" class="pick-chip" data-grade="중1">중1</button>
             <button type="button" class="pick-chip" data-grade="중2">중2</button>
             <button type="button" class="pick-chip" data-grade="중3">중3</button>
-            <button type="button" class="pick-chip" data-grade="예비고1·고1">예비고1·고1</button>
+            <button type="button" class="pick-chip prep-chip" data-grade="예비고1">예비고1</button>
+            <button type="button" class="pick-chip" data-grade="고1">고1</button>
             <button type="button" class="pick-chip" data-grade="고2">고2</button>
             <button type="button" class="pick-chip" data-grade="고3">고3</button>
           </div>
+          <p class="grade-hint">★ 예비중1 · 예비고1 겨울방학 집중 특강반 모집 중</p>
 
           <span class="picker-label">2. 무료로 들어볼 과목 (복수 선택)</span>
           <div class="chip-group" id="subj-group">
@@ -1152,6 +1542,14 @@ section {
       const next = cur === btn.dataset.grade ? '' : btn.dataset.grade;
       if (next) localStorage.setItem('trial_grade', next);
       else localStorage.removeItem('trial_grade');
+      renderPicker();
+    });
+  });
+
+  // 예비중1 · 예비고1 특강반 버튼 → 체험수업 학년 자동 선택
+  document.querySelectorAll('[data-prep]').forEach(link => {
+    link.addEventListener('click', () => {
+      localStorage.setItem('trial_grade', link.dataset.prep);
       renderPicker();
     });
   });
