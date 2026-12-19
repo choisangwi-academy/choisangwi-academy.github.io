@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>최상위학원 (최상위 영수학원) · 서초 중·고등 내신·수능 전문</title>
 <meta name="description" content="서초동 15년 한자리 최상위학원(최상위 영수학원). 서일중·서운중·서초고·반포고·서울고·상문고·세화고 내신·수능 국어·영어·수학·과학·사회·역사 전 과목 원스톱. 꼼꼼한 관리와 무한보충, 1회 무료 체험수업 후 결정하세요. 상담 02-537-4784 / 010-5390-5714">
 <meta name="keywords" content="최상위 영수학원, 최상위학원, 서초동 학원, 서일중, 서운중, 서초고, 반포고, 서울고, 상문고, 세화고, 세화여고, 영어, 수학, 국어, 과학, 사회, 역사, 내신, 수능">
@@ -31,54 +32,38 @@
 </script>
 <style>
 /*
-  Three offline forms this page could be:
-  1. An energetic Seocho cram-school lobby: deep navy & gold crest plaque on a bright ivory stone wall, live score-rise board, and bustling study-hall energy.
-  2. A dark-green classroom chalkboard covered in red-pen grammar & math corrections and exam countdown chalk marks.
-  3. A bright sunlit university-acceptance bulletin board pinned with report cards and colorful subject timetables.
-
-  Chosen form: #1 — Seocho Choisangwi Academy's lobby & score-rise board.
-  Ground: Bright warm academy ivory (#F7F8FC) for lively, crowded daytime energy in light mode (deep obsidian navy #0B1120 in dark mode),
-  crowned with an authoritative deep-navy (#0D1B3E) & gold (#D4A024) hero plaque and vibrant upward-momentum emerald/coral score accents.
-  Everything sits cleanly in wide-responsive cards and interactive subject/trial boards without clutter.
+  Choisangwi Academy homepage — bright white board.
+  Pure white (#FFFFFF) ground for the whole page, hero and December benefit banner;
+  cards and sections are told apart by light #E2E8F0 borders, soft shadows and
+  sparing pale tints (#F8FAFC / #EFF6FF / #ECFDF5).
+  Text: deep navy (#0E1F47) headings, near-black (#111827) body, slate (#374151) secondary.
+  Accents on white (all 4.5:1+): royal blue (#1D4ED8), emerald (#047857),
+  deep amber (#B45309 / #D97706) and coral (#DC2626).
+  The light look is kept in dark mode too — no dark override.
 */
 
 :root {
-  --bg: #F6F7FB;
+  color-scheme: light;
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-alt: #EEF2FA;
+  --surface-alt: #F8FAFC;
+  --tint-blue: #EFF6FF;
+  --tint-green: #ECFDF5;
   --navy: #0E1F47;
-  --navy-deep: #081330;
-  --navy-soft: #1B336B;
-  --gold: #D4A024;
+  --royal: #1D4ED8;
+  --gold: #D97706;
+  --gold-text: #B45309;
   --gold-bright: #F4C542;
-  --emerald: #0E9F6E;
-  --emerald-bg: #E6F7F0;
-  --coral: #E04F33;
-  --coral-bg: #FDF0ED;
+  --emerald: #047857;
+  --emerald-bg: #ECFDF5;
+  --coral: #DC2626;
   --text: #111827;
-  --text-muted: #4B5563;
+  --text-muted: #374151;
   --border: #E2E8F0;
-  --shadow: 0 10px 28px rgba(14, 31, 71, 0.08);
+  --chip-border: #CBD5E1;
+  --shadow: 0 10px 28px rgba(14, 31, 71, 0.07);
+  --shadow-soft: 0 4px 14px rgba(14, 31, 71, 0.05);
   --radius: 18px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0A101F;
-    --surface: #121B30;
-    --surface-alt: #1A2642;
-    --navy: #12234D;
-    --navy-deep: #070D1D;
-    --navy-soft: #264285;
-    --emerald: #34D399;
-    --emerald-bg: rgba(16, 185, 129, 0.14);
-    --coral: #FB7185;
-    --coral-bg: rgba(244, 63, 94, 0.14);
-    --text: #F3F4F6;
-    --text-muted: #9CA3AF;
-    --border: #243252;
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  }
 }
 
 * {
@@ -105,6 +90,11 @@ a {
   text-decoration: none;
 }
 
+:focus-visible {
+  outline: 3px solid var(--royal);
+  outline-offset: 2px;
+}
+
 .wrap {
   width: 100%;
   max-width: 1080px;
@@ -112,22 +102,23 @@ a {
   padding: 0 16px;
 }
 
-/* HERO */
+/* HERO — pure white with faint pale-blue/green tints */
 .hero {
-  background: linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 60%, var(--navy-soft) 100%);
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--text);
   padding: 24px 0 34px;
   position: relative;
   overflow: hidden;
-  border-bottom: 3px solid var(--gold);
+  border-top: 4px solid var(--navy);
+  border-bottom: 1px solid var(--border);
 }
 
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 88% 15%, rgba(244, 197, 66, 0.16), transparent 45%),
-              radial-gradient(circle at 12% 85%, rgba(14, 159, 110, 0.14), transparent 40%);
+  background: radial-gradient(circle at 90% 8%, #EFF6FF 0%, transparent 42%),
+              radial-gradient(circle at 8% 90%, #ECFDF5 0%, transparent 38%);
   pointer-events: none;
 }
 
@@ -146,16 +137,15 @@ a {
 }
 
 .logo-box {
-  background: #FFFFFF;
-  padding: 8px 14px;
-  border-radius: 12px;
   display: inline-flex;
   align-items: center;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  background: #FFFFFF;
+  padding: 0;
+  border-radius: 0;
 }
 
 .logo-box img {
-  height: 38px;
+  height: 44px;
   width: auto;
   display: block;
 }
@@ -166,11 +156,11 @@ a {
   gap: 6px;
   padding: 7px 13px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(244, 197, 66, 0.45);
-  color: var(--gold-bright);
+  background: #FFFFFF;
+  border: 1.5px solid var(--gold);
+  color: var(--gold-text);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .hero-grid {
@@ -192,13 +182,18 @@ a {
 
 .hero-tag {
   display: inline-block;
-  background: var(--gold-bright);
-  color: #0B1120;
+  background: var(--royal);
+  color: #FFFFFF;
   font-weight: 800;
   font-size: 13px;
   padding: 5px 12px;
   border-radius: 8px;
   margin-bottom: 12px;
+}
+
+.trial-card .hero-tag {
+  background: var(--gold-text);
+  color: #FFFFFF;
 }
 
 .hero h1 {
@@ -208,17 +203,23 @@ a {
   margin: 0 0 12px;
   font-weight: 400;
   letter-spacing: -0.02em;
+  color: var(--navy);
 }
 
 .hero h1 .hl {
-  color: var(--gold-bright);
+  color: var(--royal);
 }
 
 .hero-sub {
   font-size: 16px;
-  color: rgba(255,255,255,0.9);
+  color: var(--text-muted);
   margin: 0 0 20px;
   max-width: 560px;
+}
+
+.hero-sub strong {
+  color: var(--gold-text);
+  font-weight: 800;
 }
 
 .hero-actions {
@@ -247,34 +248,40 @@ a {
 }
 
 .btn-gold {
-  background: var(--gold-bright);
-  color: #0A101F;
-  box-shadow: 0 6px 18px rgba(244, 197, 66, 0.35);
+  background: var(--gold-text);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(180, 83, 9, 0.25);
 }
 
 .btn-outline {
-  background: rgba(255,255,255,0.12);
-  color: #FFFFFF;
-  border: 1.5px solid rgba(255,255,255,0.35);
+  background: #FFFFFF;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
 }
 
 /* SCOREBOARD CARD IN HERO */
 .score-board {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.18);
-  backdrop-filter: blur(8px);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px;
+  box-shadow: var(--shadow);
 }
 
 .score-board-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   margin-bottom: 14px;
   font-size: 14px;
-  font-weight: 700;
-  color: var(--gold-bright);
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.score-board-head span:last-child {
+  color: var(--emerald);
 }
 
 .stat-grid {
@@ -284,27 +291,28 @@ a {
 }
 
 .stat-item {
-  background: rgba(8, 19, 48, 0.55);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px;
+  box-shadow: var(--shadow-soft);
 }
 
 .stat-num {
   font-family: 'Barlow Condensed', 'Do Hyeon', sans-serif;
   font-size: 26px;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--navy);
   line-height: 1.1;
 }
 
 .stat-num span {
-  color: var(--gold-bright);
+  color: var(--royal);
 }
 
 .stat-label {
   font-size: 12.5px;
-  color: rgba(255,255,255,0.8);
+  color: var(--text-muted);
   margin-top: 4px;
 }
 
@@ -322,7 +330,7 @@ section {
   font-size: clamp(22px, 4.5vw, 28px);
   margin: 0 0 6px;
   font-weight: 400;
-  color: var(--text);
+  color: var(--navy);
 }
 
 .sec-desc {
@@ -374,6 +382,13 @@ section {
   font-weight: 800;
   line-height: 1.45;
   margin: 0;
+  color: var(--text);
+}
+
+.review-quote .score-hl {
+  color: var(--coral);
+  font-weight: 800;
+  font-size: 1.18em;
 }
 
 .review-meta {
@@ -384,6 +399,10 @@ section {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.review-meta strong {
+  color: var(--royal);
 }
 
 .pillar-grid {
@@ -397,14 +416,14 @@ section {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 14px;
-  box-shadow: 0 4px 12px rgba(14, 31, 71, 0.04);
+  box-shadow: var(--shadow-soft);
 }
 
 .pillar-title {
   font-size: 15px;
   font-weight: 800;
   margin: 0 0 4px;
-  color: var(--text);
+  color: var(--navy);
 }
 
 .pillar-text {
@@ -422,6 +441,7 @@ section {
   padding-bottom: 6px;
   margin-bottom: 14px;
   scrollbar-width: none;
+  min-width: 0;
 }
 .tab-strip::-webkit-scrollbar { display: none; }
 
@@ -430,27 +450,19 @@ section {
   min-height: 44px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
+  border: 1.5px solid var(--chip-border);
+  background: #FFFFFF;
+  color: var(--navy);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .tab-btn.active {
-  background: var(--navy);
+  background: var(--royal);
   color: #FFFFFF;
-  border-color: var(--navy);
-}
-
-@media (prefers-color-scheme: dark) {
-  .tab-btn.active {
-    background: var(--gold-bright);
-    color: #0A101F;
-    border-color: var(--gold-bright);
-  }
+  border-color: var(--royal);
 }
 
 .subject-grid {
@@ -476,7 +488,7 @@ section {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px;
-  box-shadow: 0 4px 16px rgba(14, 31, 71, 0.05);
+  box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -497,15 +509,17 @@ section {
   font-size: 18px;
   font-weight: 800;
   margin: 0;
+  color: var(--navy);
 }
 
 .subj-chip {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--surface-alt);
-  color: var(--text);
+  background: var(--tint-blue);
+  color: var(--royal);
+  white-space: nowrap;
 }
 
 .subj-desc {
@@ -522,6 +536,7 @@ section {
   flex-direction: column;
   gap: 4px;
   font-size: 13px;
+  color: var(--text);
 }
 
 .subj-points li::before {
@@ -536,6 +551,11 @@ section {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.school-box h3 {
+  color: var(--navy);
 }
 
 .school-list {
@@ -548,19 +568,24 @@ section {
 .school-pill {
   padding: 7px 13px;
   border-radius: 10px;
-  background: var(--surface-alt);
+  background: var(--tint-blue);
+  color: var(--navy);
   font-size: 13.5px;
   font-weight: 700;
 }
 
-/* TRIAL & DECEMBER BENEFITS */
+/* TRIAL & DECEMBER BENEFITS — white card with amber edge */
 .trial-card {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--text);
   border-radius: 22px;
   padding: 22px;
   box-shadow: var(--shadow);
   border: 2px solid var(--gold);
+}
+
+.trial-card .sec-title {
+  color: var(--navy);
 }
 
 .trial-grid {
@@ -586,29 +611,35 @@ section {
 }
 
 .benefit-list li {
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.16);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 11px 14px;
   font-size: 14px;
   font-weight: 600;
+  color: var(--text);
 }
 
 .benefit-list li strong {
-  color: var(--gold-bright);
+  color: var(--royal);
+  font-weight: 800;
+}
+
+.benefit-list li strong:first-child {
+  color: var(--gold-text);
 }
 
 .picker-box {
-  background: rgba(8, 19, 48, 0.55);
-  border: 1px solid rgba(255,255,255,0.18);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 16px;
 }
 
 .picker-label {
   font-size: 13px;
-  font-weight: 700;
-  color: var(--gold-bright);
+  font-weight: 800;
+  color: var(--navy);
   margin: 0 0 8px;
   display: block;
 }
@@ -624,27 +655,33 @@ section {
   min-height: 44px;
   padding: 0 13px;
   border-radius: 10px;
-  border: 1.5px solid rgba(255,255,255,0.28);
-  background: rgba(255,255,255,0.08);
-  color: #FFFFFF;
+  border: 1.5px solid var(--chip-border);
+  background: #FFFFFF;
+  color: var(--text);
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .pick-chip.selected {
-  background: var(--gold-bright);
-  color: #0A101F;
-  border-color: var(--gold-bright);
+  background: var(--royal);
+  color: #FFFFFF;
+  border-color: var(--royal);
 }
 
 .summary-box {
-  background: rgba(255,255,255,0.1);
+  background: var(--tint-blue);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px;
   font-size: 13.5px;
   margin-bottom: 12px;
   line-height: 1.5;
+  color: var(--text);
+}
+
+.summary-box strong {
+  color: var(--royal);
 }
 
 /* LOCATION & FOOTER */
@@ -665,6 +702,7 @@ section {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px;
+  box-shadow: var(--shadow-soft);
 }
 
 .info-row {
@@ -673,13 +711,14 @@ section {
   gap: 10px;
   margin-bottom: 12px;
   font-size: 14.5px;
+  color: var(--text);
 }
 .info-row:last-child { margin-bottom: 0; }
 
 .info-key {
   min-width: 72px;
   font-weight: 800;
-  color: var(--text-muted);
+  color: var(--navy);
 }
 
 .link-stack {
@@ -692,13 +731,21 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   min-height: 48px;
   padding: 0 16px;
   border-radius: 12px;
   background: var(--surface-alt);
+  color: var(--navy);
   font-weight: 700;
   font-size: 14.5px;
   border: 1px solid var(--border);
+}
+
+.ext-link span:last-child {
+  color: var(--royal);
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 /* STICKY BOTTOM BAR */
@@ -708,10 +755,10 @@ section {
   right: 0;
   bottom: 0;
   z-index: 40;
-  background: var(--surface);
+  background: #FFFFFF;
   border-top: 1px solid var(--border);
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+  box-shadow: 0 -6px 20px rgba(14, 31, 71, 0.08);
 }
 
 .sticky-inner {
@@ -734,15 +781,8 @@ section {
 }
 
 .cta-primary {
-  background: var(--navy);
+  background: var(--royal);
   color: #FFFFFF;
-}
-
-@media (prefers-color-scheme: dark) {
-  .cta-primary {
-    background: var(--gold-bright);
-    color: #0A101F;
-  }
 }
 
 .cta-secondary {
@@ -822,7 +862,7 @@ section {
     <div class="energy-grid">
       <div class="review-card">
         <span class="review-badge">네이버 플레이스 실제 영수증 후기</span>
-        <p class="review-quote">“이번 2학기 기말고사 성적이<br>30점이나 올랐어요!!! 감사해요 :)”</p>
+        <p class="review-quote">“이번 2학기 기말고사 성적이<br><strong class="score-hl">30점</strong>이나 올랐어요!!! 감사해요 :)”</p>
         <div class="review-meta">
           <span>대표 키워드 · <strong>맞춤 지도를 잘해줘요</strong></span>
           <span>2026.12 방문 인증</span>
@@ -959,8 +999,8 @@ section {
       <div class="trial-grid">
         <div>
           <span class="hero-tag" style="margin-bottom:10px;">12월 특별 혜택</span>
-          <h2 class="sec-title" style="color:#FFFFFF; margin-bottom:8px;">일단 무료로 수업 들어보고<br>결정하세요!</h2>
-          <p style="margin:0; font-size:14.5px; color:rgba(255,255,255,0.88);">
+          <h2 class="sec-title" style="margin-bottom:8px;">일단 무료로 수업 들어보고<br>결정하세요!</h2>
+          <p style="margin:0; font-size:14.5px; color:#374151;">
             백 마디 설명보다 학생이 직접 1회 수업을 들어보고 “여긴 잘 맞고 성적이 오르겠다” 느낄 때 등록하시면 됩니다.
           </p>
           <ul class="benefit-list">
