@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://choisangwi.co.kr/sitemap.xml
