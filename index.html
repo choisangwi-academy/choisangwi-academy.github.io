@@ -1656,6 +1656,109 @@ section {
   word-break: keep-all;
 }
 
+/* 모바일(640px 미만): 명예의 전당 표를 '분류 제목 → 학생 칩 그리드'로 펼쳐
+   좁은 오른쪽 칸에 갇히지 않고 화면 전체 폭에서 한 줄에 2~3개씩 보이게 한다. */
+@media (max-width: 639px) {
+  .hall-table,
+  .hall-table tbody,
+  .hall-table tr,
+  .hall-table th,
+  .hall-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .hall-table colgroup,
+  .hall-table thead {
+    display: none;
+  }
+
+  .hall-table tbody tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hall-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .hall-table tbody th,
+  .hall-table tbody td {
+    padding: 0 10px;
+    border-bottom: none;
+  }
+
+  .hall-table tbody th {
+    padding-top: 9px;
+    padding-bottom: 4px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .hall-table tbody th .ht-sub {
+    display: inline;
+    margin-top: 0;
+    margin-left: 4px;
+  }
+
+  .hall-table tbody td {
+    padding-top: 2px;
+    padding-bottom: 10px;
+  }
+
+  .hall-table tr.ht-group th {
+    padding: 10px 10px 5px;
+    font-size: 12.5px;
+  }
+
+  .hall-table tbody td > .ht-list:first-child {
+    margin-top: 4px;
+  }
+
+  .ht-label {
+    margin: 8px 0 4px;
+  }
+
+  .ht-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    align-items: stretch;
+  }
+
+  .ht-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 1px;
+    width: 100%;
+    min-width: 0;
+    padding: 5px 4px;
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .ht-chip .hc-sub {
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+
+  .ht-chip .hc-uni {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 349px) {
+  .ht-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* PREP — 예비중1 · 예비고1 집중 특강반 */
 .prep {
   padding: 26px 0 4px;
