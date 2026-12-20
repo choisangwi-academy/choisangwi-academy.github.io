@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>최상위학원 (최상위 영수학원) · 서초 중·고등 내신·수능 전문</title>
-<meta name="description" content="서초동 15년 한자리 최상위학원(최상위 영수학원). 원명초·서초초·서일중·서운중·반포고·서초고·서울고·상문고·세화고·세화여고·양재고 내신·수능 국어·영어·수학·과학·사회·역사 전 과목 원스톱. 예비중1·예비고1 집중 특강반, 꼼꼼한 관리와 무한보충, 1회 무료 체험수업 후 결정하세요. 상담 02-537-4784 / 010-5390-5714">
-<meta name="keywords" content="최상위 영수학원, 최상위학원, 서초동 학원, 원명초, 서초초, 서일중, 서운중, 서초고, 반포고, 서울고, 상문고, 세화고, 세화여고, 양재고, 예비중1, 예비고1, 특강반, 영어, 수학, 국어, 과학, 사회, 역사, 내신, 수능">
+<meta name="description" content="서초동 15년 한자리 최상위학원(최상위 영수학원). 원명초·서초초·서일중·서운중·반포고·서초고·서울고·상문고·세화고·세화여고·양재고 내신·수능 국어·영어·수학·과학·사회·역사 전 과목 원스톱. 예비중1·예비고1 집중 특강반, 꼼꼼한 관리와 무한보충, 1회 무료 체험수업 후 결정하세요. 수업 시간표 안내, 상시 할인 이벤트(친구소개·형제자매·타과목 추가·맘카페·리뷰) 운영. 상담 02-537-4784 / 010-5390-5714">
+<meta name="keywords" content="최상위 영수학원, 최상위학원, 서초동 학원, 원명초, 서초초, 서일중, 서운중, 서초고, 반포고, 서울고, 상문고, 세화고, 세화여고, 양재고, 예비중1, 예비고1, 특강반, 영어, 수학, 국어, 과학, 사회, 역사, 내신, 수능, 수업 시간표, 상시 할인 이벤트, 친구소개 할인, 형제자매 할인">
 <link rel="canonical" href="https://choisangwi.co.kr/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="최상위학원 (최상위 영수학원) · 서초 중·고등 내신·수능 전문">
@@ -862,95 +862,213 @@ section {
   color: var(--text-muted);
 }
 
-.hall-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+.hall-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  margin: 0 0 12px;
+  scrollbar-width: none;
+  min-width: 0;
+  justify-content: flex-start;
 }
 
-@media (min-width: 760px) {
-  .hall-grid {
-    grid-template-columns: 1.3fr 1fr;
-    align-items: stretch;
+.hall-tabs::-webkit-scrollbar { display: none; }
+
+@media (min-width: 620px) {
+  .hall-tabs { justify-content: center; }
+}
+
+.hall-tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--chip-border);
+  background: #FFFFFF;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.hall-tab.active {
+  background: var(--royal);
+  color: #FFFFFF;
+  border-color: var(--royal);
+}
+
+.hall-tab:active { transform: scale(0.97); }
+
+.hall-pane { display: none; }
+.hall-pane.active { display: block; }
+
+.honor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.honor-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 12px;
+}
+
+@media (min-width: 640px) {
+  .honor-row {
+    grid-template-columns: 170px 1fr;
+    align-items: start;
+    gap: 10px;
   }
 }
 
-.hall-card {
-  margin: 0;
+.honor-key {
   display: flex;
-  flex-direction: column;
-  background: #FFFFFF;
-  border: 1.5px solid var(--gold);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: var(--shadow-soft);
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
-.hall-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  flex: 1 1 auto;
-  min-height: 0;
-  object-fit: cover;
-  background: #E2E8F0;
-}
-
-.hall-card figcaption {
-  background: var(--surface-alt);
-  border-top: 1px solid var(--border);
-  padding: 10px 12px;
-  text-align: center;
-}
-
-.hall-card figcaption strong {
-  display: block;
-  font-size: 14px;
+.honor-name {
+  font-size: 15px;
   font-weight: 800;
   color: var(--navy);
-  line-height: 1.4;
   word-break: keep-all;
 }
 
-.hall-card figcaption span {
-  display: block;
-  font-size: 12.5px;
-  color: var(--text-muted);
-  margin-top: 2px;
-  word-break: keep-all;
+.honor-count {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--gold-text);
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
 }
 
-.hall-summary {
+.honor-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  justify-content: center;
-  margin-top: 12px;
+  gap: 6px;
+  min-width: 0;
 }
 
-.hall-pill {
+.honor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.honor-chip .hc-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.record-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.record-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.record-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.record-count {
   font-size: 12.5px;
   font-weight: 800;
-  padding: 7px 11px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--tint-blue);
   color: var(--royal);
-  line-height: 1.35;
-  text-align: center;
-  word-break: keep-all;
+  white-space: nowrap;
 }
 
-.hall-pill.p-gold {
+.record-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.record-tag {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--tint-blue);
+  color: var(--royal);
+  white-space: nowrap;
+}
+
+.record-tag.t-gold {
   background: #FFFBEB;
-  border-color: #FDE68A;
+  border: 1px solid #FDE68A;
   color: var(--gold-text);
 }
 
-.hall-pill.p-green {
+.record-tag.t-green {
   background: var(--emerald-bg);
-  border-color: #A7F3D0;
+  border: 1px solid #A7F3D0;
   color: var(--emerald);
+}
+
+.record-line {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.record-line strong {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.hall-note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  word-break: keep-all;
 }
 
 /* PREP — 예비중1 · 예비고1 집중 특강반 */
@@ -1109,6 +1227,178 @@ section {
   font-weight: 800;
   color: var(--gold-text);
 }
+/* TIMETABLE — 수업 시간표 안내 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.timetable-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 12px 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.timetable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.timetable col:nth-child(1) { width: 27%; }
+.timetable col:nth-child(2) { width: 21%; }
+.timetable col:nth-child(3) { width: 52%; }
+
+.timetable th,
+.timetable td {
+  padding: 11px 6px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.timetable thead th {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  padding-top: 10px;
+  padding-bottom: 8px;
+}
+
+.timetable tbody th {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.timetable tbody tr:last-child th,
+.timetable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tt-sub {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.tt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tt-chip {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--tint-blue);
+  color: var(--royal);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.timetable-note {
+  margin: 10px 2px 2px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* DISCOUNTS — 상시 할인 이벤트 */
+.discounts {
+  padding: 22px 0 4px;
+}
+
+.discount-card {
+  background: #FFFFFF;
+  border: 2px solid var(--emerald);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.discount-tag {
+  display: inline-block;
+  background: var(--emerald);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.discount-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+@media (min-width: 640px) {
+  .discount-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .discount-list {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.discount-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--emerald-bg);
+  border: 1px solid #A7F3D0;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.discount-num {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: #FFFFFF;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
 </style>
 </head>
 <body>
@@ -1165,36 +1455,174 @@ section {
 </header>
 
 <main class="wrap">
-  <!-- 15년 명예의 전당 (첫 화면 상단) -->
+  <!-- 15년 명예의 전당 (첫 화면 상단 · 익명 텍스트 보드) -->
   <section class="hall" id="hall">
     <div class="hall-panel">
       <div class="hall-head">
         <span class="hall-badge">🏆 15년 명예의 전당</span>
         <h2 class="hall-title">합격과 100점으로 쌓인 <span class="hl">15년 실적</span></h2>
-        <p class="hall-desc">2011년부터 2023년까지 서초동 한자리에서 쌓아온 최상위학원의 실제 벽면입니다.</p>
+        <p class="hall-desc">2011년부터 2023년까지 서초동 한자리에서 쌓아온 최상위학원의 실제 합격·성적 기록입니다. 학생 이름은 가운데 글자를 가려(○) 정리했습니다.</p>
       </div>
 
-      <div class="hall-grid">
-        <figure class="hall-card">
-          <img src="hall-scores.jpg" alt="2011~2023 수능 1등급 및 전국모고 1등급·100점 배출 벽면" loading="eager">
-          <figcaption>
-            <strong>2011~2023 수능·전국모고 1등급 &amp; 100점</strong>
-            <span>수능 1등급·전국모고 1등급·100점 다수 배출</span>
-          </figcaption>
-        </figure>
-        <figure class="hall-card">
-          <img src="hall-admissions.jpg" alt="의대·서울대·연세대·고려대·서강대·한양대·이화여대 및 특목고 합격·내신 100점 배출 벽면" loading="eager">
-          <figcaption>
-            <strong>의대·서울대·연세대·고려대·서강대·한양대·이화여대</strong>
-            <span>민사고·하나고·대원외고·한성과고·영재고·이화외고·한영외고 합격 · 내신 100점</span>
-          </figcaption>
-        </figure>
+      <div class="hall-tabs" role="tablist" aria-label="명예의 전당 분류">
+        <button class="hall-tab active" type="button" role="tab" aria-selected="true" data-hall-tab="uni">대학 합격</button>
+        <button class="hall-tab" type="button" role="tab" aria-selected="false" data-hall-tab="special">특목·자사고</button>
+        <button class="hall-tab" type="button" role="tab" aria-selected="false" data-hall-tab="score">수능·내신 100점</button>
       </div>
 
-      <div class="hall-summary">
-        <span class="hall-pill p-gold">2011~2023 수능·전국모고 1등급 및 100점 다수 배출</span>
-        <span class="hall-pill">의대(고대의대·가천의대) · 서울대·연세대·고려대·서강대·한양대·이화여대</span>
-        <span class="hall-pill p-green">민사고·하나고·대원외고·한성과고·영재고·이화외고·한영외고</span>
+      <!-- 대학 합격 -->
+      <div class="hall-pane active" data-hall-pane="uni">
+        <div class="honor-list">
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">고대의대</span><span class="honor-count">1명</span></div>
+            <div class="honor-chips"><span class="honor-chip"><span class="hc-sub">상문고3</span>손○혁</span></div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">가천의대</span><span class="honor-count">1명</span></div>
+            <div class="honor-chips"><span class="honor-chip"><span class="hc-sub">반포고3</span>공○지</span></div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">서울대</span><span class="honor-count">5명</span></div>
+            <div class="honor-chips">
+              <span class="honor-chip"><span class="hc-sub">서초고3</span>박○희</span>
+              <span class="honor-chip"><span class="hc-sub">상문고3</span>이○원</span>
+              <span class="honor-chip"><span class="hc-sub">상문고3</span>이○후</span>
+              <span class="honor-chip"><span class="hc-sub">세화고3</span>홍○리</span>
+              <span class="honor-chip"><span class="hc-sub">휘문고3</span>김○재</span>
+            </div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">연세대</span><span class="honor-count">1명</span></div>
+            <div class="honor-chips"><span class="honor-chip"><span class="hc-sub">서초고3</span>손○우</span></div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">고려대</span><span class="honor-count">2명</span></div>
+            <div class="honor-chips">
+              <span class="honor-chip"><span class="hc-sub">서초고3</span>송○훈</span>
+              <span class="honor-chip"><span class="hc-sub">서울고3</span>안○준</span>
+            </div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">서강대</span><span class="honor-count">1명</span></div>
+            <div class="honor-chips"><span class="honor-chip"><span class="hc-sub">서울고3</span>김○찬</span></div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">한양대</span><span class="honor-count">1명</span></div>
+            <div class="honor-chips"><span class="honor-chip"><span class="hc-sub">서울고3</span>김○석</span></div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">이화여대</span><span class="honor-count">1명</span></div>
+            <div class="honor-chips"><span class="honor-chip"><span class="hc-sub">서초고3</span>김○별</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 특목·자사고·영재고 합격 -->
+      <div class="hall-pane" data-hall-pane="special">
+        <div class="honor-list">
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">민족사관고</span><span class="honor-count">3명 · 서일중3</span></div>
+            <div class="honor-chips">
+              <span class="honor-chip">김○주</span>
+              <span class="honor-chip">서○준</span>
+              <span class="honor-chip">한○우</span>
+            </div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">하나고</span><span class="honor-count">4명 · 서일중3</span></div>
+            <div class="honor-chips">
+              <span class="honor-chip">차○호</span>
+              <span class="honor-chip">권○은</span>
+              <span class="honor-chip">서○빈</span>
+              <span class="honor-chip">박○후</span>
+            </div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">영재고</span><span class="honor-count">3명</span></div>
+            <div class="honor-chips">
+              <span class="honor-chip"><span class="hc-sub">서일중3</span>민○하</span>
+              <span class="honor-chip"><span class="hc-sub">서일중3</span>이○윤</span>
+              <span class="honor-chip"><span class="hc-sub">서운중3</span>심○원</span>
+            </div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">한성과고</span><span class="honor-count">1명 · 서일중3</span></div>
+            <div class="honor-chips"><span class="honor-chip">성○준</span></div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">대원외고</span><span class="honor-count">11명 · 서일중3</span></div>
+            <div class="honor-chips">
+              <span class="honor-chip">김○비</span>
+              <span class="honor-chip">문○윤</span>
+              <span class="honor-chip">박○서</span>
+              <span class="honor-chip">김○주</span>
+              <span class="honor-chip">이○빈</span>
+              <span class="honor-chip">정○린</span>
+              <span class="honor-chip">황○온</span>
+              <span class="honor-chip">최○영</span>
+              <span class="honor-chip">김○규</span>
+              <span class="honor-chip">김○은</span>
+              <span class="honor-chip">이○현</span>
+            </div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">이화외고</span><span class="honor-count">1명 · 서일중3</span></div>
+            <div class="honor-chips"><span class="honor-chip">심○진</span></div>
+          </div>
+          <div class="honor-row">
+            <div class="honor-key"><span class="honor-name">한영외고</span><span class="honor-count">1명 · 서일중3</span></div>
+            <div class="honor-chips"><span class="honor-chip">박○현</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 수능 1등급 · 전국모고 · 내신 100점 -->
+      <div class="hall-pane" data-hall-pane="score">
+        <div class="record-list">
+          <div class="record-card">
+            <div class="record-top">
+              <h3 class="record-title">수능 1등급</h3>
+              <span class="record-count">2011~2023 · 37명</span>
+            </div>
+            <div class="record-tags">
+              <span class="record-tag">영어 15</span>
+              <span class="record-tag">수학 11</span>
+              <span class="record-tag">국어 8</span>
+              <span class="record-tag">과학 3</span>
+            </div>
+            <p class="record-line"><strong>상문고3 · 서초고3 · 서울고3 · 세화고3 · 반포고3</strong> — 2011년부터 2023년까지 해마다 수능 1등급 배출</p>
+          </div>
+          <div class="record-card">
+            <div class="record-top">
+              <h3 class="record-title">전국모고 1등급 · 100점</h3>
+              <span class="record-count">2020~2023 · 45개</span>
+            </div>
+            <div class="record-tags">
+              <span class="record-tag t-gold">1등급 21</span>
+              <span class="record-tag">과목 100점 24</span>
+            </div>
+            <p class="record-line"><strong>서초고 · 상문고 · 세화고 · 서울고 · 반포고 · 양재고</strong> — 영어·국어·수학 100점 및 1등급 다수</p>
+          </div>
+          <div class="record-card">
+            <div class="record-top">
+              <h3 class="record-title">내신 100점 · 1등급</h3>
+              <span class="record-count">2021~2023 · 30개</span>
+            </div>
+            <div class="record-tags">
+              <span class="record-tag t-green">100점 26 (4연속 100점 포함)</span>
+              <span class="record-tag">1등급 4</span>
+            </div>
+            <p class="record-line"><strong>서일중 · 서운중 · 서초고 · 상문고 · 서울고 · 인헌고</strong></p>
+            <div class="honor-chips">
+              <span class="honor-chip"><span class="hc-sub">2021 4연속 100점</span>서일중2 임○원</span>
+              <span class="honor-chip"><span class="hc-sub">2023 1등급</span>서초고3 민○현</span>
+              <span class="honor-chip"><span class="hc-sub">2023 100점</span>서일중3 이○진</span>
+              <span class="honor-chip"><span class="hc-sub">2022 100점</span>서울고1 임○원</span>
+              <span class="honor-chip"><span class="hc-sub">2023 1등급</span>인헌고1 백○혁</span>
+            </div>
+          </div>
+        </div>
+        <p class="hall-note">※ 위 기록은 2011~2023년 실제 게시물 기준이며, 학생 이름은 모두 가운데 글자를 ○로 가려 표기했습니다.</p>
       </div>
     </div>
   </section>
@@ -1360,6 +1788,81 @@ section {
     </div>
   </section>
 
+  <!-- 수업 시간표 안내 -->
+  <section id="timetable">
+    <div class="sec-head">
+      <h2 class="sec-title">수업 시간표 안내</h2>
+      <p class="sec-desc">학년과 과목에 맞춰 주1회·주2회·주3회반과 주말반 중에서 선택할 수 있습니다.</p>
+    </div>
+    <div class="timetable-box">
+      <table class="timetable">
+        <caption class="sr-only">과목별 수업 구성 안내</caption>
+        <colgroup>
+          <col>
+          <col>
+          <col>
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">과목 · 구분</th>
+            <th scope="col">담당</th>
+            <th scope="col">수업 구성</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">영어</th>
+            <td>원장직강<span class="tt-sub">예비중1 ~ 예비고3</span></td>
+            <td>
+              <div class="tt-chips">
+                <span class="tt-chip">주1회반</span>
+                <span class="tt-chip">주2회반</span>
+                <span class="tt-chip">주말반</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">수학</th>
+            <td>장래만T</td>
+            <td>
+              <div class="tt-chips">
+                <span class="tt-chip">주1회반</span>
+                <span class="tt-chip">주2회반</span>
+                <span class="tt-chip">주3회반</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">국어</th>
+            <td>조경환T</td>
+            <td><div class="tt-chips"><span class="tt-chip">주1회반</span></div></td>
+          </tr>
+          <tr>
+            <th scope="row">과학</th>
+            <td>서재성T</td>
+            <td><div class="tt-chips"><span class="tt-chip">주1회반</span></div></td>
+          </tr>
+          <tr>
+            <th scope="row">사회 · 역사</th>
+            <td>양희준T</td>
+            <td><div class="tt-chips"><span class="tt-chip">주1회반</span></div></td>
+          </tr>
+          <tr>
+            <th scope="row">주말 보충 및 질문교실</th>
+            <td>상시</td>
+            <td>
+              <div class="tt-chips">
+                <span class="tt-chip">주말 집중 보충</span>
+                <span class="tt-chip">개인별 상시 질문교실 운영</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="timetable-note">※ 상세 요일·시간 배정은 학생의 학년·학교에 맞춰 상담 시 배정됩니다.</p>
+    </div>
+  </section>
+
   <!-- 집중 대비 학교 -->
   <section>
     <div class="school-box">
@@ -1432,6 +1935,22 @@ section {
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 상시 할인 이벤트 -->
+  <section class="discounts" id="discounts">
+    <div class="discount-card">
+      <span class="discount-tag">상시 진행</span>
+      <h2 class="sec-title" style="margin-bottom:6px;">상시 할인 이벤트</h2>
+      <p class="sec-desc">아래 5가지 할인 이벤트를 상시 운영 중입니다.</p>
+      <ol class="discount-list">
+        <li><span class="discount-num">1</span>친구소개 할인 이벤트</li>
+        <li><span class="discount-num">2</span>형제자매 할인 이벤트</li>
+        <li><span class="discount-num">3</span>타과목 추가 신청 시 할인 이벤트</li>
+        <li><span class="discount-num">4</span>맘카페 글 올린 사진 이벤트</li>
+        <li><span class="discount-num">5</span>리뷰 올린 사진 이벤트</li>
+      </ol>
     </div>
   </section>
 
@@ -1564,6 +2083,23 @@ section {
   });
 
   renderPicker();
+
+  // Honor board tabs
+  const hallTabs = document.querySelectorAll('.hall-tab');
+  const hallPanes = document.querySelectorAll('.hall-pane');
+  hallTabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.hallTab;
+      hallTabs.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      hallPanes.forEach(p => {
+        p.classList.toggle('active', p.dataset.hallPane === key);
+      });
+    });
+  });
 })();
 </script>
 </body>
