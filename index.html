@@ -37,9 +37,14 @@
   cards and sections are told apart by light #E2E8F0 borders, soft shadows and
   colored accent borders. Every surface and tint is pure white (#FFFFFF).
   Text: deep navy (#0E1F47) headings, near-black (#111827) body, slate (#374151) secondary.
-  Accents on white (all 4.5:1+): royal blue (#1D4ED8), emerald (#047857),
-  deep amber (#B45309 / #D97706) and coral (#DC2626).
+  Accents on white (all 4.5:1+): Christmas burgundy (#B91C1C), forest green (#15803D),
+  champagne gold (#B45309 / #D97706), with royal blue (#1D4ED8) as a small structural accent.
   The light look is kept in dark mode too — no dark override.
+
+  2026 Christmas · year-end edition: a tricolor ribbon and string-light garland on top,
+  light CSS snowfall + holly/snowflake SVG ornaments in background layers only
+  (pointer-events: none, behind the content), with red/green/gold accents.
+  Every surface stays pure white (#FFFFFF) and body text keeps the same high contrast.
 */
 
 :root {
@@ -54,9 +59,15 @@
   --gold: #D97706;
   --gold-text: #B45309;
   --gold-bright: #F4C542;
-  --emerald: #047857;
+  --emerald: #15803D;
   --emerald-bg: #FFFFFF;
   --coral: #DC2626;
+  --xmas-red: #B91C1C;
+  --xmas-red-dark: #991B1B;
+  --xmas-green: #15803D;
+  --xmas-green-dark: #166534;
+  --xmas-gold: #D97706;
+  --xmas-gold-text: #B45309;
   --text: #111827;
   --text-muted: #374151;
   --border: #E2E8F0;
@@ -108,15 +119,113 @@ a:focus:not(:focus-visible) {
   padding: 0 16px;
 }
 
-/* HERO — pure white with faint pale-blue/green tints */
+main.wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== CHRISTMAS · YEAR-END DECOR LAYER (2026 연말) =====
+   장식은 모두 pointer-events: none, 본문/카드보다 아래(z-index 0)에 그리는 배경 레이어다. */
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.snow-page {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.snow-layer i {
+  --flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%2394A3B8' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7'/%3E%3Cpath d='M12 5.2 10.1 3.3M12 5.2l1.9-1.9M12 18.8l-1.9 1.9M12 18.8l1.9 1.9M5.9 9.5 3.2 8.8M5.9 9.5l.7-2.7M18.1 14.5l2.7.7M18.1 14.5l-.7 2.7M5.9 14.5l-2.7.7M5.9 14.5l.7 2.7M18.1 9.5l2.7-.8M18.1 9.5l-.7-2.7'/%3E%3C/g%3E%3C/svg%3E");
+  position: absolute;
+  top: -28px;
+  left: var(--x);
+  width: var(--s, 10px);
+  height: var(--s, 10px);
+  opacity: var(--o, 0.5);
+  background: var(--flake) center / contain no-repeat;
+  animation: snow-fall var(--dur, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.snow-page i { --fall: 108vh; }
+.snow-hero i { --fall: 1300px; }
+
+.snow-layer i.snow-gold {
+  --flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23D97706' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7'/%3E%3Cpath d='M12 5.2 10.1 3.3M12 5.2l1.9-1.9M12 18.8l-1.9 1.9M12 18.8l1.9 1.9M5.9 9.5 3.2 8.8M5.9 9.5l.7-2.7M18.1 14.5l2.7.7M18.1 14.5l-.7 2.7M5.9 14.5l-2.7.7M5.9 14.5l.7 2.7M18.1 9.5l2.7-.8M18.1 9.5l-.7-2.7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@keyframes snow-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--drift, 16px), var(--fall, 108vh), 0) rotate(180deg); }
+}
+
+@keyframes flake-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 상단 전구 가랜드 라인 (연말 전구: 골드 · 레드 · 그린 교대) */
+.xmas-garland {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 22px;
+  margin: 0 0 8px;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, transparent 4px, rgba(180, 83, 9, 0.4) 4px, rgba(180, 83, 9, 0.4) 5px, transparent 5px),
+    radial-gradient(circle at 10px 13px, #FEF3C7 0 2px, #D97706 2.4px 4px, rgba(217, 119, 6, 0.22) 4.4px 6px, transparent 6.6px) 0 0 / 72px 22px repeat-x,
+    radial-gradient(circle at 34px 13px, #FEE2E2 0 2px, #B91C1C 2.4px 4px, rgba(185, 28, 28, 0.2) 4.4px 6px, transparent 6.6px) 0 0 / 72px 22px repeat-x,
+    radial-gradient(circle at 58px 13px, #DCFCE7 0 2px, #15803D 2.4px 4px, rgba(21, 128, 61, 0.2) 4.4px 6px, transparent 6.6px) 0 0 / 72px 22px repeat-x;
+}
+
+/* 히어로 배경의 눈결정 SVG 장식 */
+.hero-flake {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--xmas-gold);
+  opacity: 0.2;
+  animation: flake-spin 90s linear infinite;
+}
+.hero-flake-a { width: 112px; height: 112px; top: 46px; right: 12px; }
+.hero-flake-b { width: 76px; height: 76px; bottom: -12px; right: 44px; color: var(--xmas-green); opacity: 0.18; animation-duration: 120s; animation-direction: reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-layer i { display: none; }
+  .hero-flake { animation: none; }
+}
+
+/* HERO — pure white with Christmas tricolor ribbon */
 .hero {
   background: #FFFFFF;
   color: var(--text);
-  padding: 24px 0 34px;
+  padding: 12px 0 34px;
   position: relative;
+  z-index: 1;
   overflow: hidden;
-  border-top: 4px solid var(--navy);
+  border-top: none;
   border-bottom: 1px solid var(--border);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--xmas-red) 0%, var(--xmas-red) 34%, var(--xmas-gold) 50%, var(--xmas-green) 66%, var(--xmas-green) 100%);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .hero::after {
@@ -177,7 +286,7 @@ a:focus:not(:focus-visible) {
 
 @media (min-width: 820px) {
   .hero {
-    padding: 34px 0 44px;
+    padding: 16px 0 44px;
   }
   .hero-grid {
     grid-template-columns: 1.35fr 0.95fr;
@@ -185,11 +294,24 @@ a:focus:not(:focus-visible) {
   }
 }
 
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.hero-tags .hero-tag,
+.hero-tags .xmas-badge {
+  margin-bottom: 0;
+}
+
 .hero-tag {
   display: inline-block;
   background: #FFFFFF;
-  color: var(--royal);
-  border: 1.5px solid var(--royal);
+  color: var(--xmas-green);
+  border: 1.5px solid var(--xmas-green);
   font-weight: 800;
   font-size: 13px;
   padding: 4px 11px;
@@ -197,10 +319,39 @@ a:focus:not(:focus-visible) {
   margin-bottom: 12px;
 }
 
+.xmas-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #B91C1C 0%, #991B1B 100%);
+  border: 1.5px solid #F4C542;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.22);
+  white-space: nowrap;
+}
+
+.xmas-badge .xmas-emoji {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.holly-sprig {
+  display: block;
+  width: 40px;
+  height: 29px;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
 .trial-card .hero-tag {
-  background: #FFFFFF;
-  color: var(--gold-text);
-  border-color: var(--gold);
+  background: var(--xmas-red);
+  color: #FFFFFF;
+  border-color: var(--xmas-red);
 }
 
 .hero h1 {
@@ -215,7 +366,11 @@ a:focus:not(:focus-visible) {
 }
 
 .hero h1 .hl {
-  color: var(--royal);
+  color: var(--xmas-red);
+}
+
+.hero h1 .hl.hl-green {
+  color: var(--xmas-green);
 }
 
 .hero-sub {
@@ -257,21 +412,23 @@ a:focus:not(:focus-visible) {
 }
 
 .btn-gold {
-  background: var(--gold-text);
+  background: linear-gradient(135deg, #B91C1C 0%, #991B1B 100%);
   color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(180, 83, 9, 0.25);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.25);
 }
 
 .btn-outline {
   background: #FFFFFF;
-  color: var(--navy);
-  border: 1.5px solid var(--navy);
+  color: var(--xmas-green);
+  border: 1.5px solid var(--xmas-green);
 }
 
 /* SCOREBOARD CARD IN HERO */
 .score-board {
   background: var(--surface-alt);
   border: 1px solid var(--border);
+  border-top: 4px solid var(--xmas-gold);
   border-radius: var(--radius);
   padding: 18px;
   box-shadow: var(--shadow);
@@ -316,7 +473,7 @@ a:focus:not(:focus-visible) {
 }
 
 .stat-num span {
-  color: var(--royal);
+  color: var(--xmas-red);
 }
 
 .stat-label {
@@ -396,7 +553,7 @@ section {
 }
 
 .review-quote .score-hl {
-  color: var(--coral);
+  color: var(--xmas-red);
   font-weight: 800;
   font-size: 1.18em;
 }
@@ -471,9 +628,9 @@ section {
 
 .tab-btn.active {
   background: #FFFFFF;
-  color: var(--royal);
-  border-color: var(--royal);
-  box-shadow: inset 0 0 0 1.5px var(--royal);
+  color: var(--xmas-red);
+  border-color: var(--xmas-red);
+  box-shadow: inset 0 0 0 1.5px var(--xmas-red);
 }
 
 .tab-btn.active::before {
@@ -540,8 +697,8 @@ section {
   padding: 3px 10px;
   border-radius: 999px;
   background: #FFFFFF;
-  border: 1px solid #93C5FD;
-  color: var(--royal);
+  border: 1px solid var(--gold);
+  color: var(--gold-text);
   white-space: nowrap;
 }
 
@@ -592,21 +749,49 @@ section {
   padding: 6px 12px;
   border-radius: 10px;
   background: #FFFFFF;
-  border: 1px solid #93C5FD;
+  border: 1px solid #86EFAC;
   color: var(--navy);
   font-size: 13.5px;
   font-weight: 700;
 }
 
-/* TRIAL & DECEMBER BENEFITS — white card with amber edge */
+/* TRIAL & DECEMBER BENEFITS — white card with Christmas red edge & tricolor ribbon */
 .trial-card {
+  position: relative;
+  overflow: hidden;
   background: #FFFFFF;
   color: var(--text);
   border-radius: 22px;
-  padding: 22px;
+  padding: 26px 22px 22px;
   box-shadow: var(--shadow);
-  border: 2px solid var(--gold);
+  border: 2px solid var(--xmas-red);
 }
+
+.trial-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--xmas-red) 0%, var(--xmas-gold) 50%, var(--xmas-green) 100%);
+  pointer-events: none;
+}
+
+.trial-card > .trial-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.trial-flake {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--xmas-gold);
+  opacity: 0.22;
+}
+.trial-flake-a { width: 112px; height: 112px; top: -34px; right: -34px; }
+.trial-flake-b { width: 84px; height: 84px; bottom: -30px; left: -30px; color: var(--xmas-green); opacity: 0.2; }
 
 .trial-card .sec-title {
   color: var(--navy);
@@ -645,12 +830,12 @@ section {
 }
 
 .benefit-list li strong {
-  color: var(--royal);
+  color: var(--xmas-green);
   font-weight: 800;
 }
 
 .benefit-list li strong:first-child {
-  color: var(--gold-text);
+  color: var(--xmas-red);
 }
 
 .picker-box {
@@ -705,9 +890,9 @@ section {
 
 .pick-chip.selected {
   background: #FFFFFF;
-  color: var(--royal);
-  border-color: var(--royal);
-  box-shadow: inset 0 0 0 1.5px var(--royal);
+  color: var(--xmas-red);
+  border-color: var(--xmas-red);
+  box-shadow: inset 0 0 0 1.5px var(--xmas-red);
 }
 
 .pick-chip.selected::before {
@@ -726,7 +911,7 @@ section {
 }
 
 .summary-box strong {
-  color: var(--royal);
+  color: var(--xmas-red);
 }
 
 /* LOCATION & FOOTER */
@@ -788,7 +973,7 @@ section {
 }
 
 .ext-link span:last-child {
-  color: var(--royal);
+  color: var(--xmas-red);
   font-weight: 800;
   white-space: nowrap;
 }
@@ -816,6 +1001,17 @@ section {
   border-top: 1px solid var(--border);
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   box-shadow: 0 -6px 20px rgba(14, 31, 71, 0.08);
+}
+
+.sticky-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--xmas-red) 0%, var(--xmas-gold) 50%, var(--xmas-green) 100%);
+  pointer-events: none;
 }
 
 .sticky-inner {
@@ -846,7 +1042,7 @@ section {
 }
 
 .cta-primary {
-  background: var(--royal);
+  background: linear-gradient(135deg, #B91C1C 0%, #991B1B 100%);
   color: #FFFFFF;
 }
 
@@ -860,6 +1056,218 @@ section {
   width: 18px;
   height: 18px;
   flex: 0 0 auto;
+}
+
+/* 원장 우명이 프로필 — 흰 바탕 · 골드/레드 포인트 */
+.principal {
+  padding: 20px 0 4px;
+}
+
+.principal-card {
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 2px solid var(--xmas-gold);
+  border-radius: 22px;
+  padding: 26px 20px 20px;
+  box-shadow: var(--shadow);
+}
+
+.principal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--xmas-red) 0%, var(--xmas-gold) 50%, var(--xmas-green) 100%);
+  pointer-events: none;
+}
+
+.principal-flake {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--xmas-red);
+  opacity: 0.16;
+}
+.principal-flake-a { width: 120px; height: 120px; top: -36px; right: -36px; }
+.principal-flake-b { width: 84px; height: 84px; bottom: -28px; left: -28px; color: var(--xmas-gold); opacity: 0.22; }
+
+.principal-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+@media (min-width: 760px) {
+  .principal-grid {
+    grid-template-columns: 132px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+}
+
+.principal-emblem {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #B91C1C 0%, #991B1B 60%, #7F1D1D 100%);
+  border: 4px solid #F4C542;
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.25), inset 0 0 0 2px #FFFFFF;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.pe-role {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #FDE68A;
+}
+
+.pe-name {
+  font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.pe-sub {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #FDE68A;
+}
+
+.principal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.principal-tags span {
+  display: inline-block;
+  background: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pt-red { color: var(--xmas-red); border: 1.5px solid var(--xmas-red); }
+.pt-green { color: var(--xmas-green); border: 1.5px solid var(--xmas-green); }
+.pt-gold { color: var(--xmas-gold-text); border: 1.5px solid var(--xmas-gold); }
+
+.principal-name {
+  font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 4.8vw, 32px);
+  line-height: 1.22;
+  margin: 0 0 8px;
+  color: var(--navy);
+  word-break: keep-all;
+}
+
+.principal-name strong {
+  color: var(--xmas-red);
+  font-weight: 400;
+}
+
+.principal-lead {
+  margin: 0 0 8px;
+  font-size: clamp(16px, 3.4vw, 19px);
+  font-weight: 800;
+  color: var(--xmas-red);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.principal-lead .pl-star {
+  color: var(--xmas-gold);
+}
+
+.principal-desc {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.principal-desc strong {
+  color: var(--xmas-green);
+  font-weight: 800;
+}
+
+.principal-schools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.ps-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-right: 2px;
+}
+
+.ps-chip {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: #FFFFFF;
+  border: 1px solid #E9C98F;
+  border-radius: 8px;
+  padding: 3px 8px;
+  line-height: 1.3;
+}
+
+.principal-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.principal-btn {
+  min-height: 44px;
+  font-size: 13.5px;
+  padding: 0 14px;
+}
+
+.btn-outline-gold {
+  background: #FFFFFF;
+  color: var(--gold-text);
+  border: 1.5px solid var(--gold);
+}
+
+.principal-mail {
+  letter-spacing: 0;
+  word-break: break-all;
+}
+
+.principal-addr {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  word-break: keep-all;
 }
 
 /* HONOR HALL — 2011~2026 명예의 전당 (하나로 이어 붙인 연속 표) */
@@ -884,7 +1292,7 @@ section {
   left: 0;
   right: 0;
   height: 6px;
-  background: linear-gradient(90deg, var(--royal), var(--gold));
+  background: linear-gradient(90deg, var(--xmas-red) 0%, var(--xmas-gold) 50%, var(--xmas-green) 100%);
 }
 
 .hall-head {
@@ -944,7 +1352,7 @@ section {
 
 .recent-card {
   background: #FFFFFF;
-  border: 1.5px solid var(--royal);
+  border: 1.5px solid var(--xmas-green);
   border-radius: 14px;
   padding: 10px 12px 12px;
 }
@@ -960,7 +1368,7 @@ section {
   font-family: 'Do Hyeon', 'Pretendard', sans-serif;
   font-size: 19px;
   line-height: 1.1;
-  color: var(--royal);
+  color: var(--xmas-green);
 }
 
 .recent-tag {
@@ -1000,7 +1408,7 @@ section {
 
 .rs-num .rs-unit {
   font-size: 12px;
-  color: var(--royal);
+  color: var(--xmas-red);
   margin-left: 2px;
 }
 
@@ -1081,7 +1489,7 @@ section {
   padding: 9px 10px 6px;
   font-size: 12px;
   font-weight: 800;
-  color: var(--royal);
+  color: var(--xmas-red);
   letter-spacing: 0.01em;
 }
 
@@ -1116,7 +1524,7 @@ section {
 .ht-chip .hc-uni {
   font-size: 11.5px;
   font-weight: 800;
-  color: var(--royal);
+  color: var(--gold-text);
 }
 
 .ht-text {
@@ -1167,7 +1575,7 @@ section {
 
 .prep-panel {
   background: #FFFFFF;
-  border: 2px solid var(--royal);
+  border: 2px solid var(--xmas-green);
   border-radius: 22px;
   padding: 24px 14px 18px;
   box-shadow: var(--shadow);
@@ -1182,7 +1590,7 @@ section {
   left: 0;
   right: 0;
   height: 6px;
-  background: linear-gradient(90deg, var(--royal), var(--gold));
+  background: linear-gradient(90deg, var(--xmas-red) 0%, var(--xmas-gold) 50%, var(--xmas-green) 100%);
 }
 
 .prep-head {
@@ -1193,8 +1601,8 @@ section {
 .prep-tag {
   display: inline-block;
   background: #FFFFFF;
-  color: var(--gold-text);
-  border: 1.5px solid var(--gold);
+  color: var(--xmas-green);
+  border: 1.5px solid var(--xmas-green);
   font-size: 13px;
   font-weight: 800;
   padding: 4px 12px;
@@ -1243,8 +1651,8 @@ section {
 .prep-grade {
   display: inline-block;
   background: #FFFFFF;
-  color: var(--royal);
-  border: 1.5px solid var(--royal);
+  color: var(--xmas-red);
+  border: 1.5px solid var(--xmas-red);
   font-family: 'Do Hyeon', 'Pretendard', sans-serif;
   font-weight: 400;
   font-size: 19px;
@@ -1288,7 +1696,7 @@ section {
 
 .prep-points li::before {
   content: "✓ ";
-  color: var(--royal);
+  color: var(--xmas-green);
   font-weight: 800;
 }
 
@@ -1349,7 +1757,7 @@ section {
   gap: 6px 8px;
   margin: 2px 0 8px;
   padding: 8px 12px;
-  border: 1.5px solid var(--royal);
+  border: 1.5px solid var(--xmas-gold);
   border-radius: 10px;
   background: #FFFFFF;
   line-height: 1.4;
@@ -1358,8 +1766,8 @@ section {
 .tt-target-label {
   font-size: 11.5px;
   font-weight: 800;
-  color: var(--royal);
-  border: 1px solid #93C5FD;
+  color: var(--xmas-gold-text);
+  border: 1px solid #F0C674;
   border-radius: 999px;
   padding: 2px 9px;
   white-space: nowrap;
@@ -1424,7 +1832,7 @@ section {
 }
 
 .tt-sub.tt-grade {
-  color: var(--royal);
+  color: var(--xmas-green);
   font-weight: 800;
 }
 
@@ -1439,8 +1847,8 @@ section {
   padding: 3px 8px;
   border-radius: 8px;
   background: #FFFFFF;
-  border: 1px solid #93C5FD;
-  color: var(--royal);
+  border: 1px solid #86EFAC;
+  color: var(--xmas-green);
   font-size: 12px;
   font-weight: 800;
   line-height: 1.3;
@@ -1536,7 +1944,52 @@ section {
 </head>
 <body>
 
+<!-- 배경 눈송이 레이어 (장식 · 포인터 이벤트 없음) -->
+<div class="snow-layer snow-page" aria-hidden="true">
+  <i style="--x:4%;--s:10px;--o:.5;--dur:16s;--delay:-2s;--drift:22px"></i>
+  <i style="--x:12%;--s:6px;--o:.45;--dur:21s;--delay:-11s;--drift:-16px"></i>
+  <i style="--x:21%;--s:12px;--o:.35;--dur:25s;--delay:-6s;--drift:18px"></i>
+  <i style="--x:30%;--s:7px;--o:.5;--dur:18s;--delay:-14s;--drift:-20px"></i>
+  <i style="--x:39%;--s:9px;--o:.4;--dur:23s;--delay:-4s;--drift:24px"></i>
+  <i class="snow-gold" style="--x:48%;--s:6px;--o:.55;--dur:17s;--delay:-9s;--drift:-12px"></i>
+  <i style="--x:57%;--s:11px;--o:.35;--dur:26s;--delay:-19s;--drift:16px"></i>
+  <i class="snow-gold" style="--x:66%;--s:8px;--o:.5;--dur:20s;--delay:-7s;--drift:-22px"></i>
+  <i style="--x:75%;--s:10px;--o:.4;--dur:24s;--delay:-15s;--drift:20px"></i>
+  <i style="--x:84%;--s:6px;--o:.5;--dur:19s;--delay:-3s;--drift:-18px"></i>
+  <i style="--x:91%;--s:12px;--o:.32;--dur:27s;--delay:-12s;--drift:14px"></i>
+  <i style="--x:97%;--s:7px;--o:.45;--dur:22s;--delay:-8s;--drift:-16px"></i>
+</div>
+
 <header class="hero">
+  <div class="xmas-garland" aria-hidden="true"></div>
+  <div class="snow-layer snow-hero" aria-hidden="true">
+    <i style="--x:3%;--s:14px;--o:.5;--dur:14s;--delay:-2s;--drift:26px"></i>
+    <i style="--x:10%;--s:9px;--o:.55;--dur:18s;--delay:-9s;--drift:-18px"></i>
+    <i class="snow-gold" style="--x:18%;--s:16px;--o:.4;--dur:20s;--delay:-5s;--drift:20px"></i>
+    <i style="--x:27%;--s:10px;--o:.5;--dur:15s;--delay:-12s;--drift:-24px"></i>
+    <i style="--x:36%;--s:7px;--o:.5;--dur:16s;--delay:-6s;--drift:-14px"></i>
+    <i style="--x:45%;--s:12px;--o:.45;--dur:19s;--delay:-3s;--drift:18px"></i>
+    <i style="--x:55%;--s:8px;--o:.55;--dur:16s;--delay:-10s;--drift:-16px"></i>
+    <i class="snow-gold" style="--x:64%;--s:15px;--o:.38;--dur:22s;--delay:-7s;--drift:22px"></i>
+    <i style="--x:73%;--s:11px;--o:.45;--dur:17s;--delay:-13s;--drift:-20px"></i>
+    <i style="--x:82%;--s:9px;--o:.5;--dur:18s;--delay:-4s;--drift:16px"></i>
+    <i style="--x:90%;--s:13px;--o:.4;--dur:21s;--delay:-1s;--drift:-18px"></i>
+    <i style="--x:96%;--s:8px;--o:.5;--dur:15s;--delay:-11s;--drift:14px"></i>
+    <i style="--x:23%;--s:6px;--o:.45;--dur:14s;--delay:-8s;--drift:12px"></i>
+    <i style="--x:59%;--s:13px;--o:.35;--dur:23s;--delay:-16s;--drift:-22px"></i>
+  </div>
+  <svg class="hero-flake hero-flake-a" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      <path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/>
+      <path d="M12 5.2 10.1 3.3M12 5.2l1.9-1.9M12 18.8l-1.9 1.9M12 18.8l1.9 1.9M5.9 9.5 3.2 8.8M5.9 9.5l.7-2.7M18.1 14.5l2.7.7M18.1 14.5l-.7 2.7M5.9 14.5l-2.7.7M5.9 14.5l.7 2.7M18.1 9.5l2.7-.8M18.1 9.5l-.7-2.7"/>
+    </g>
+  </svg>
+  <svg class="hero-flake hero-flake-b" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      <path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/>
+      <path d="M12 5.2 10.1 3.3M12 5.2l1.9-1.9M12 18.8l-1.9 1.9M12 18.8l1.9 1.9M5.9 9.5 3.2 8.8M5.9 9.5l.7-2.7M18.1 14.5l2.7.7M18.1 14.5l-.7 2.7M5.9 14.5l-2.7.7M5.9 14.5l.7 2.7M18.1 9.5l2.7-.8M18.1 9.5l-.7-2.7"/>
+    </g>
+  </svg>
   <div class="wrap hero-inner">
     <div class="brand-bar">
       <div class="logo-box">
@@ -1547,8 +2000,21 @@ section {
 
     <div class="hero-grid">
       <div>
-        <span class="hero-tag">서초지역 중·고등 내신 · 수능 전문</span>
-        <h1>국·영·수·과·사·역<br><span class="hl">전 과목을 한 곳에서</span>,<br>확실한 <span class="hl">성적 향상</span>을 보장합니다</h1>
+        <div class="hero-tags">
+          <span class="xmas-badge"><span class="xmas-emoji" aria-hidden="true">🎄</span> 2026 연말·겨울방학 특강</span>
+          <svg class="holly-sprig" viewBox="0 0 64 46" aria-hidden="true" focusable="false">
+            <path d="M32 32 C 22 14 8 8 2 11 C 6 22 12 32 24 37 C 28 38 31 36 32 32 Z" fill="#15803D"/>
+            <path d="M32 32 C 42 14 56 8 62 11 C 58 22 52 32 40 37 C 36 38 33 36 32 32 Z" fill="#15803D"/>
+            <path d="M32 32 C 28 20 29 8 32 3 C 35 8 36 20 32 32 Z" fill="#166534"/>
+            <path d="M12 15 C 16 20 20 26 26 31" fill="none" stroke="#DCFCE7" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+            <path d="M52 15 C 48 20 44 26 38 31" fill="none" stroke="#DCFCE7" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+            <circle cx="27" cy="36" r="4.2" fill="#B91C1C"/>
+            <circle cx="37" cy="36" r="4.2" fill="#B91C1C"/>
+            <circle cx="32" cy="41.5" r="4.2" fill="#B91C1C"/>
+          </svg>
+          <span class="hero-tag">서초지역 중·고등 내신 · 수능 전문</span>
+        </div>
+        <h1>국·영·수·과·사·역<br><span class="hl">전 과목을 한 곳에서</span>,<br>확실한 <span class="hl hl-green">성적 향상</span>을 보장합니다</h1>
         <p class="hero-sub">
           오랜 경험의 베테랑 강사진, 빈틈없는 꼼꼼한 관리와 무한 보충까지.<br>
           고민만 하지 마시고 <strong>먼저 무료로 수업 들어보고</strong> 직접 결정하세요.
@@ -1588,6 +2054,68 @@ section {
 </header>
 
 <main class="wrap">
+  <!-- 원장 우명이 프로필 -->
+  <section class="principal" id="principal" aria-labelledby="principal-name">
+    <div class="principal-card">
+      <svg class="principal-flake principal-flake-a" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/>
+          <path d="M12 5.2 10.1 3.3M12 5.2l1.9-1.9M12 18.8l-1.9 1.9M12 18.8l1.9 1.9M5.9 9.5 3.2 8.8M5.9 9.5l.7-2.7M18.1 14.5l2.7.7M18.1 14.5l-.7 2.7M5.9 14.5l-2.7.7M5.9 14.5l.7 2.7M18.1 9.5l2.7-.8M18.1 9.5l-.7-2.7"/>
+        </g>
+      </svg>
+      <svg class="principal-flake principal-flake-b" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/>
+          <path d="M12 5.2 10.1 3.3M12 5.2l1.9-1.9M12 18.8l-1.9 1.9M12 18.8l1.9 1.9M5.9 9.5 3.2 8.8M5.9 9.5l.7-2.7M18.1 14.5l2.7.7M18.1 14.5l-.7 2.7M5.9 14.5l-2.7.7M5.9 14.5l.7 2.7M18.1 9.5l2.7-.8M18.1 9.5l-.7-2.7"/>
+        </g>
+      </svg>
+
+      <div class="principal-grid">
+        <div class="principal-emblem" aria-hidden="true">
+          <span class="pe-role">원장</span>
+          <span class="pe-name">우명이</span>
+          <span class="pe-sub">최상위학원</span>
+        </div>
+
+        <div class="principal-body">
+          <div class="principal-tags">
+            <span class="pt-red">특목·내신·수능 전문</span>
+            <span class="pt-green">영어 원장직강</span>
+            <span class="pt-gold">서초동 15년 한자리</span>
+          </div>
+
+          <h2 class="principal-name" id="principal-name">최상위학원 <strong>원장 우명이</strong></h2>
+          <p class="principal-lead"><span class="pl-star" aria-hidden="true">★</span> 매년 SKY · 민사고 · 과고 · 외고 합격자 배출</p>
+          <p class="principal-desc"><strong>국/영/수/과/사/역 단과연합</strong> — 국어·영어·수학·과학·사회·역사를 한 곳에서, 원장이 영어를 직접 가르칩니다.</p>
+
+          <div class="principal-schools" aria-label="주요 담당 학교">
+            <span class="ps-label">담당 학교</span>
+            <span class="ps-chip">서초고</span>
+            <span class="ps-chip">서울고</span>
+            <span class="ps-chip">상문고</span>
+            <span class="ps-chip">양재고</span>
+            <span class="ps-chip">반포고</span>
+            <span class="ps-chip">세화고</span>
+            <span class="ps-chip">현대고</span>
+            <span class="ps-chip">서일중</span>
+            <span class="ps-chip">서운중</span>
+            <span class="ps-chip">원촌중</span>
+            <span class="ps-chip">원명초</span>
+            <span class="ps-chip">서초초</span>
+          </div>
+
+          <div class="principal-contact">
+            <a class="btn btn-gold principal-btn" href="tel:010-5390-5714">원장 직통 상담 010-5390-5714</a>
+            <a class="btn btn-outline principal-btn" href="tel:02-537-4784">학원 02-537-4784 <span class="apt-note">(삼풍APT앞)</span></a>
+            <a class="btn btn-outline-gold principal-btn principal-mail" href="mailto:soyeonlove02@naver.com">soyeonlove02@naver.com</a>
+          </div>
+
+          <p class="principal-addr">서초구 서초동 1698-4(서초대로51길 28) 진성빌딩 5층 (삼풍APT앞)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 2011~2026 명예의 전당 (첫 화면 상단 · 익명 텍스트 보드) -->
   <section class="hall" id="hall">
     <div class="hall-panel">
@@ -2059,12 +2587,14 @@ section {
         <span class="school-pill">서초초</span>
         <span class="school-pill">서일중</span>
         <span class="school-pill">서운중</span>
+        <span class="school-pill">원촌중</span>
         <span class="school-pill">반포고</span>
         <span class="school-pill">서초고</span>
         <span class="school-pill">서울고</span>
         <span class="school-pill">상문고</span>
         <span class="school-pill">세화고</span>
         <span class="school-pill">세화여고</span>
+        <span class="school-pill">현대고</span>
         <span class="school-pill">양재고</span>
       </div>
     </div>
@@ -2073,6 +2603,18 @@ section {
   <!-- 무료 체험수업 & 12월 혜택 -->
   <section id="trial">
     <div class="trial-card">
+      <svg class="trial-flake trial-flake-a" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/>
+          <path d="M12 5.2 10.1 3.3M12 5.2l1.9-1.9M12 18.8l-1.9 1.9M12 18.8l1.9 1.9M5.9 9.5 3.2 8.8M5.9 9.5l.7-2.7M18.1 14.5l2.7.7M18.1 14.5l-.7 2.7M5.9 14.5l-2.7.7M5.9 14.5l.7 2.7M18.1 9.5l2.7-.8M18.1 9.5l-.7-2.7"/>
+        </g>
+      </svg>
+      <svg class="trial-flake trial-flake-b" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/>
+          <path d="M12 5.2 10.1 3.3M12 5.2l1.9-1.9M12 18.8l-1.9 1.9M12 18.8l1.9 1.9M5.9 9.5 3.2 8.8M5.9 9.5l.7-2.7M18.1 14.5l2.7.7M18.1 14.5l-.7 2.7M5.9 14.5l-2.7.7M5.9 14.5l.7 2.7M18.1 9.5l2.7-.8M18.1 9.5l-.7-2.7"/>
+        </g>
+      </svg>
       <div class="trial-grid">
         <div>
           <span class="hero-tag" style="margin-bottom:10px;">12월 특별 혜택</span>
