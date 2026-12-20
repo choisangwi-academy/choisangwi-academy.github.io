@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <title>최상위학원 (최상위 영수학원) · 서초 중·고등 내신·수능 전문</title>
-<meta name="description" content="서초동 15년 한자리 최상위학원(최상위 영수학원). 2011~2026 의대·서울대·SKY·특목·자사고·영재고 합격과 수능·전국모고 1등급·내신 100점 실적. 2025년 전국모고 1등급 29명·내신 100점 19명, 2026년 전국모고 1등급 33명·내신 100점 22명. 원명초·서초초·서일중·서운중·반포고·서초고·서울고·상문고·세화고·세화여고·양재고 내신·수능 국어·영어·수학·과학·사회·역사 전 과목 원스톱. 예비중1·예비고1 집중 특강반, 꼼꼼한 관리와 무한보충, 1회 무료 체험수업 후 결정하세요. 수업 시간표 안내, 상시 할인 이벤트(친구소개·형제자매·타과목 추가·맘카페·리뷰) 운영. 상담 02-537-4784 / 010-5390-5714">
+<meta name="description" content="서초동 15년 한자리 최상위학원(최상위 영수학원). 2011~2026 의대·서울대·SKY·특목·자사고·영재고 합격과 수능·전국모고 1등급·내신 100점 실적. 2025년 전국모고 1등급 29명·내신 100점 19명, 2026년 전국모고 1등급 33명·내신 100점 22명. 원명초·서초초·서일중·서운중·반포고·서초고·서울고·상문고·세화고·세화여고·양재고 내신·수능 국어·영어·수학·과학·사회·역사 전 과목 원스톱. 예비중1·예비고1 집중 특강반, 꼼꼼한 관리와 무한보충, 1회 무료 체험수업 후 결정하세요. 수업 시간표 안내, 상시 할인 이벤트(친구소개·형제자매·타과목 추가·맘카페·리뷰) 운영. 상담 02-537-4784 (삼풍APT앞) / 010-5390-5714 (삼풍APT앞)">
 <meta name="keywords" content="최상위 영수학원, 최상위학원, 서초동 학원, 2026, 2011~2026, 명예의 전당, 의대 합격, 서울대 합격, 특목고 합격, 자사고 합격, 영재고 합격, 전국모고 1등급, 내신 100점, 원명초, 서초초, 서일중, 서운중, 서초고, 반포고, 서울고, 상문고, 세화고, 세화여고, 양재고, 예비중1, 예비고1, 특강반, 영어, 수학, 국어, 과학, 사회, 역사, 내신, 수능, 수업 시간표, 상시 할인 이벤트, 친구소개 할인, 형제자매 할인">
 <link rel="canonical" href="https://choisangwi.co.kr/">
 <meta property="og:type" content="website">
@@ -660,6 +660,22 @@ section {
   padding: 16px;
 }
 
+.trial-cta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.trial-cta .btn {
+  padding: 10px 14px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.apt-note {
+  white-space: nowrap;
+}
+
 .picker-label {
   font-size: 13px;
   font-weight: 800;
@@ -777,6 +793,18 @@ section {
   white-space: nowrap;
 }
 
+.ext-link .ext-phone {
+  text-align: right;
+  line-height: 1.25;
+}
+
+.ext-link .ext-phone small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
 /* STICKY BOTTOM BAR */
 .sticky-cta {
   position: fixed;
@@ -802,11 +830,19 @@ section {
   min-height: 48px;
   border-radius: 12px;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 1px;
+  line-height: 1.2;
   font-size: 14.5px;
   font-weight: 800;
+}
+
+.cta-tel small {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .cta-primary {
@@ -2079,9 +2115,9 @@ section {
             학년과 희망 과목을 눌러 고른 뒤, 아래 버튼으로 바로 전화 상담을 신청하세요.
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="trial-cta">
             <a class="btn btn-gold" href="tel:010-5390-5714">원장님 24시 상담</a>
-            <a class="btn btn-outline" href="tel:02-537-4784">학원 02-537-4784</a>
+            <a class="btn btn-outline" href="tel:02-537-4784">학원 02-537-4784 <span class="apt-note">(삼풍APT앞)</span></a>
           </div>
         </div>
       </div>
@@ -2126,7 +2162,7 @@ section {
         </div>
         <div class="info-row">
           <span class="info-key">상담</span>
-          <span>02-537-4784 / 010-5390-5714 (24시간 가능)</span>
+          <span>02-537-4784 (삼풍APT앞)<br>010-5390-5714 (삼풍APT앞) · 24시간 가능</span>
         </div>
       </div>
 
@@ -2141,7 +2177,7 @@ section {
         </a>
         <a class="ext-link" href="tel:010-5390-5714">
           <span>무료 체험수업 · 학습 진단 전화하기</span>
-          <span>010-5390-5714</span>
+          <span class="ext-phone">010-5390-5714<small>(삼풍APT앞)</small></span>
         </a>
       </div>
     </div>
@@ -2150,7 +2186,7 @@ section {
 
 <div class="sticky-cta">
   <div class="sticky-inner">
-    <a class="cta-tel cta-secondary" href="tel:02-537-4784">학원 02-537-4784</a>
+    <a class="cta-tel cta-secondary" href="tel:02-537-4784"><span>학원 02-537-4784</span><small>(삼풍APT앞)</small></a>
     <a class="cta-tel cta-primary" href="tel:010-5390-5714">무료 체험 · 24시 상담</a>
   </div>
 </div>
