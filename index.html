@@ -2131,6 +2131,189 @@ section {
   justify-content: center;
   line-height: 1;
 }
+/* COLUMNS — 학교별 내신·입시 칼럼 */
+.columns {
+  padding: 26px 0 4px;
+}
+
+.columns-panel {
+  background: #FFFFFF;
+  border: 2px solid var(--gold);
+  border-radius: 22px;
+  padding: 24px 14px 18px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.columns-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--xmas-red) 0%, var(--xmas-gold) 50%, var(--xmas-green) 100%);
+}
+
+.columns-head {
+  text-align: center;
+  margin: 4px 0 14px;
+}
+
+.columns-tag {
+  display: inline-block;
+  background: #FFFFFF;
+  color: var(--gold-text);
+  border: 1.5px solid var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.columns-head .sec-title {
+  margin-bottom: 6px;
+}
+
+.columns-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .columns-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 980px) {
+  .columns-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.column-card {
+  display: flex;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  min-width: 0;
+}
+
+.column-card:hover,
+.column-card:focus-within {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-soft);
+}
+
+.column-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 44px;
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.column-link:active {
+  background-color: #FFFFFF;
+  transform: scale(0.99);
+}
+
+.column-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.column-school {
+  display: inline-block;
+  background: #FFFFFF;
+  color: var(--royal);
+  border: 1.5px solid var(--royal);
+  font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.25;
+  padding: 4px 10px;
+  border-radius: 10px;
+  word-break: keep-all;
+}
+
+.column-grade {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 8px;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.column-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: var(--xmas-red);
+  border: 1.5px solid var(--xmas-red);
+  border-radius: 999px;
+  padding: 2px 9px;
+  line-height: 1.4;
+}
+
+.column-date {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.column-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.38;
+  color: var(--navy);
+  word-break: keep-all;
+}
+
+.column-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.column-more {
+  margin-top: auto;
+  padding-top: 2px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--xmas-red);
+}
+
+.columns-foot {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.columns-more-btn {
+  width: 100%;
+  max-width: 420px;
+}
+
 </style>
 </head>
 <body>
@@ -2316,6 +2499,101 @@ section {
 
           <p class="principal-addr">서초구 서초동 1698-4(서초대로51길 28) 진성빌딩 5층 (삼풍APT앞)</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 학교별 내신·입시 칼럼 (네이버 블로그 글 요약) -->
+  <section class="columns" id="columns" aria-labelledby="columns-title">
+    <div class="columns-panel">
+      <div class="columns-head">
+        <span class="columns-tag">최신 블로그 칼럼</span>
+        <h2 class="sec-title" id="columns-title">📚 학교별 내신·입시 칼럼</h2>
+        <p class="sec-desc">최근 네이버 블로그에 올린 핵심 대비 전략을 한눈에 모았습니다.</p>
+      </div>
+
+      <div class="columns-grid">
+        <article class="column-card">
+          <a class="column-link" href="https://blog.naver.com/soyeonlove02" target="_blank" rel="noopener">
+            <div class="column-top">
+              <span class="column-school">서운중 영어</span>
+              <span class="column-grade">2학년·예비중3</span>
+              <span class="column-date">2026.12.21</span>
+            </div>
+            <h3 class="column-title">객관식 다중선택·외부지문 대비 전략</h3>
+            <p class="column-summary">학교별 문법 포인트 정리, 외부지문 독해 훈련, 다중선택 오답 패턴 집중 관리로 겨울방학 선행 완성.</p>
+            <span class="column-more">칼럼 보기 →</span>
+          </a>
+        </article>
+
+        <article class="column-card">
+          <a class="column-link" href="https://blog.naver.com/soyeonlove02" target="_blank" rel="noopener">
+            <div class="column-top">
+              <span class="column-school">서일중 수학</span>
+              <span class="column-grade">1·2학년</span>
+              <span class="column-date">2026.12.21</span>
+            </div>
+            <h3 class="column-title">학교 프린트·복합유형 겨울방학 대비 전략</h3>
+            <p class="column-summary">교과서·학교 프린트 변형 문항 완벽 분석, 복합유형 풀이 습관 교정으로 다음 학기 고득점 기반 구축.</p>
+            <span class="column-more">칼럼 보기 →</span>
+          </a>
+        </article>
+
+        <article class="column-card">
+          <a class="column-link" href="https://blog.naver.com/soyeonlove02" target="_blank" rel="noopener">
+            <div class="column-top">
+              <span class="column-school">서운중 수학</span>
+              <span class="column-grade">2학년·예비중3</span>
+              <span class="column-date">2026.12.21</span>
+            </div>
+            <h3 class="column-title">도형·확률 심화 겨울방학 대비 전략</h3>
+            <p class="column-summary">출제 비중이 높은 도형과 경우의 수·확률 핵심 개념을 압축 정리하고, 심화·서술형 풀이로 실전 감각 강화.</p>
+            <span class="column-more">칼럼 보기 →</span>
+          </a>
+        </article>
+
+        <article class="column-card">
+          <a class="column-link" href="https://blog.naver.com/soyeonlove02" target="_blank" rel="noopener">
+            <div class="column-top">
+              <span class="column-school">서초고 영어</span>
+              <span class="column-grade">1학년·예비고1</span>
+              <span class="column-badge">공지</span>
+              <span class="column-date">2026.12.20</span>
+            </div>
+            <h3 class="column-title">원문변형·서술형 대비 전략</h3>
+            <p class="column-summary">고등 내신 핵심인 원문 변형 객관식과 조건 영작 서술형에 맞춘 구문·어휘 집중 훈련 로드맵.</p>
+            <span class="column-more">칼럼 보기 →</span>
+          </a>
+        </article>
+
+        <article class="column-card">
+          <a class="column-link" href="https://blog.naver.com/soyeonlove02/224522782986" target="_blank" rel="noopener">
+            <div class="column-top">
+              <span class="column-school">서일중 영어</span>
+              <span class="column-grade">2학년</span>
+              <span class="column-date">2026.12.19</span>
+            </div>
+            <h3 class="column-title">내신 문법·외부지문 대비 전략</h3>
+            <p class="column-summary">서일중 출제 경향에 맞춘 핵심 문법 암기·적용 훈련과 외부지문 실전 독해로 안정적인 상위권 유지.</p>
+            <span class="column-more">칼럼 보기 →</span>
+          </a>
+        </article>
+
+        <article class="column-card">
+          <a class="column-link" href="https://blog.naver.com/soyeonlove02/224520245665" target="_blank" rel="noopener">
+            <div class="column-top">
+              <span class="column-school">서운중 국어</span>
+              <span class="column-date">2026.12.17</span>
+            </div>
+            <h3 class="column-title">겨울방학 국어 내신 잡는 4단계 공부법</h3>
+            <p class="column-summary">어휘·비문학 독해·문학 갈래 정리·기출 적용의 4단계 루틴으로 중등 국어 내신 기본기 탄탄하게 완성.</p>
+            <span class="column-more">칼럼 보기 →</span>
+          </a>
+        </article>
+      </div>
+
+      <div class="columns-foot">
+        <a class="btn btn-outline columns-more-btn" href="https://blog.naver.com/soyeonlove02" target="_blank" rel="noopener">네이버 블로그에서 전체 글 보기 →</a>
       </div>
     </div>
   </section>
