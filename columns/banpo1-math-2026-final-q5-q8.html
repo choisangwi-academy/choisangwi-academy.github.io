@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>반포고 1학년 수학 2학기 기말고사 실제 문항 분석 (5~8번) | 서초동 최상위학원</title>
+<meta name="description" content="2026학년도 2학기 반포고 1학년 수학 기말고사 실제 시험지 5번~8번(배점 합계 15.8점) 문항별 풀이와 학생들이 놓치기 쉬운 실수 포인트, 시간 단축 풀이를 정리했습니다. 중복근·공통근 체크, 필요조건 등호 판별, 역함수 f⁻¹(1) 대입 단축법까지 서초동 최상위학원이 검산·분석했습니다.">
+<link rel="canonical" href="https://choisangwi-academy.github.io/columns/banpo1-math-2026-final-q5-q8.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="서초동 최상위학원">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="반포고 1학년 수학 2학기 기말고사 실제 문항 분석 (5~8번) | 서초동 최상위학원">
+<meta property="og:description" content="2026학년도 2학기 반포고 1학년 수학 기말고사 실제 시험지 5~8번(배점 15.8점)을 문항별로 검산·풀이했습니다. 중복근·공통근 체크, 필요조건 등호 판별, 역함수 f⁻¹(1) 단축법까지 한눈에 확인하세요.">
+<meta property="og:url" content="https://choisangwi-academy.github.io/columns/banpo1-math-2026-final-q5-q8.html">
+<meta property="og:image" content="https://choisangwi-academy.github.io/assets/banpo1-math-q5-q8-summary.png">
+<meta property="article:published_time" content="2026-12-24">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root {
+  color-scheme: light only;
+  --bg: #FFFFFF;
+  --navy: #0E1F47;
+  --accent: #1E3A8A;
+  --text: #111827;
+  --muted: #374151;
+  --border: #E2E8F0;
+  --soft: #F8FAFC;
+  --blue-tint: #EFF4FF;
+  --green: #047857;
+  --green-tint: #ECFDF5;
+  --amber: #B45309;
+  --amber-tint: #FFFBEB;
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(14, 31, 71, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  line-height: 1.72;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+a { color: var(--accent); }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.topbar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back-link:hover { border-color: var(--accent); }
+
+.brand-mini {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px 16px 60px;
+}
+
+/* Header */
+.article-hero {
+  border: 2px solid var(--accent);
+  border-radius: 22px;
+  padding: 24px 18px 20px;
+  background: #FFFFFF;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  background: var(--blue-tint);
+}
+
+.chip.date { border-color: var(--border); color: var(--muted); background: #FFFFFF; }
+.chip.grade { border-color: var(--border); color: var(--muted); background: #FFFFFF; }
+
+h1.article-title {
+  margin: 0 0 10px;
+  font-size: clamp(23px, 5.6vw, 32px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+  color: var(--navy);
+  word-break: keep-all;
+}
+
+.article-sub {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* Cards */
+.card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  box-shadow: 0 2px 8px rgba(14, 31, 71, 0.03);
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: clamp(18px, 4.6vw, 21px);
+  line-height: 1.4;
+  color: var(--navy);
+  word-break: keep-all;
+}
+
+.card p { margin: 0 0 10px; word-break: keep-all; }
+.card p:last-child { margin-bottom: 0; }
+
+.lead {
+  font-size: 16.5px;
+  color: var(--text);
+}
+
+figure.summary-figure {
+  margin: 0 0 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: var(--shadow);
+}
+
+figure.summary-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  word-break: keep-all;
+}
+
+/* Summary table */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(13px, 3.3vw, 15px);
+  line-height: 1.45;
+}
+
+.summary-table th,
+.summary-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+  word-break: keep-all;
+}
+
+.summary-table thead th {
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 0.86em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.summary-table tbody tr:last-child td { border-bottom: 0; }
+.summary-table .col-no { font-weight: 800; color: var(--navy); white-space: nowrap; }
+.summary-table .col-pt { white-space: nowrap; color: var(--muted); font-weight: 700; }
+.summary-table .col-ans { white-space: nowrap; font-weight: 800; color: var(--green); }
+
+/* Q&A blocks */
+.qa { margin-bottom: 16px; }
+
+.q-label {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--blue-tint);
+  border-radius: 8px;
+  padding: 2px 8px;
+  margin-bottom: 8px;
+}
+
+.q-title {
+  margin: 0 0 12px;
+  font-size: clamp(18px, 4.5vw, 21px);
+  line-height: 1.42;
+  color: var(--navy);
+  font-weight: 800;
+  word-break: keep-all;
+}
+
+/* Problem cards */
+.problem {
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 16px 14px;
+  background: #FFFFFF;
+  margin: 14px 0 0;
+}
+
+.problem-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.problem-no {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  background: var(--blue-tint);
+  border-radius: 10px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.problem-pt {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+.problem-topic {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.problem p { margin: 0 0 8px; font-size: 15.5px; word-break: keep-all; }
+.problem p:last-child { margin-bottom: 0; }
+
+.answer-line {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 800;
+  color: var(--green);
+  background: var(--green-tint);
+  border-radius: 8px;
+  padding: 3px 10px;
+}
+
+.sub-title {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--amber);
+  background: var(--amber-tint);
+  border-left: 3px solid var(--amber);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.math {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* CTA */
+.cta {
+  border: 2px solid var(--accent);
+  border-radius: 22px;
+  padding: 22px 18px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FF 100%);
+  box-shadow: var(--shadow);
+  margin-top: 22px;
+}
+
+.cta h2 {
+  margin: 0 0 8px;
+  font-size: clamp(19px, 4.8vw, 23px);
+  line-height: 1.35;
+  color: var(--navy);
+  word-break: keep-all;
+}
+
+.cta .cta-sub {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  word-break: keep-all;
+}
+
+.cta h3 {
+  margin: 14px 0 8px;
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.cta ol {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.cta ol li { margin-bottom: 4px; word-break: keep-all; }
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-primary { background: var(--accent); color: #FFFFFF; }
+.btn-outline { border: 1.5px solid var(--accent); color: var(--accent); background: #FFFFFF; }
+
+.cta .cta-info {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.foot {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.foot a { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+@media (max-width: 400px) {
+  .wrap { padding: 16px 12px 48px; }
+  .article-hero { padding: 20px 14px 16px; }
+  .card { padding: 18px 14px; }
+  .problem { padding: 14px 12px 12px; }
+  .summary-table th, .summary-table td { padding: 9px 6px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="상단 이동">
+  <div class="topbar-inner">
+    <a class="back-link" href="https://choisangwi-academy.github.io/#columns">← 칼럼 목록으로</a>
+    <span class="brand-mini">서초동 최상위학원<br>내신·수학 칼럼</span>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="article-hero">
+    <div class="chips">
+      <span class="chip">반포고 수학</span>
+      <span class="chip date">2026.12.24</span>
+      <span class="chip grade">1학년·실제문항</span>
+    </div>
+    <h1 class="article-title">반포고 1학년 수학 2학기 기말고사 실제 문항 분석 (5~8번 풀이와 실수 포인트)</h1>
+    <p class="article-sub">2026학년도 2학기 기말고사 실제 시험지 · 5번~8번 총 4문항(배점 합계 15.8점) 검산 풀이</p>
+  </header>
+
+  <figure class="summary-figure">
+    <img src="../assets/banpo1-math-q5-q8-summary.png" width="1080" height="1080" alt="2026학년도 2학기 기말고사 실제 문항 분석 반포고 1학년 수학 5~8번 요약 카드: 5번 집합·복소수 방정식 정답 ④ 8, 6번 함수(항등함수) 정답 ⑤ 13/9, 7번 명제(필요조건) 정답 ④ 4, 8번 함수(역함수) 정답 ② 5">
+    <figcaption>반포고 1학년 수학 2026년 2학기 기말고사 실제 시험지 5~8번 한눈에 보기 (서초동 최상위학원 정리)</figcaption>
+  </figure>
+
+  <article>
+    <section class="card qa">
+      <span class="q-label">도입</span>
+      <p class="lead">2026학년도 2학기 반포고 1학년 수학 기말고사 실제 시험지 중 5번부터 8번까지 총 4문항(배점 합계 15.8점)을 문항별로 풀어 보고, 학생들이 시험장에서 놓치기 쉬운 실수 포인트와 시간 단축 풀이를 정리했습니다.</p>
+    </section>
+
+    <section class="card qa" aria-labelledby="q1">
+      <span class="q-label">요약</span>
+      <h2 class="q-title" id="q1">Q. 2026년 반포고1 2학기 기말 수학 5~8번 난이도와 핵심 출제 단원은?</h2>
+      <p>결론부터 말씀드리면 5~8번은 배점 3.8~4.2점의 중난도 핵심 문항 4개로, 집합과 방정식(5번)·항등함수(6번)·명제의 필요조건(7번)·역함수(8번)에서 고르게 출제되었습니다. 개념 자체는 교과서 기본 수준이지만 집합의 중복 원소 제외, 부등식 경계 등호 판별, 합성·역함수 계산 속도에서 점수가 갈립니다.</p>
+
+      <div class="table-wrap">
+        <table class="summary-table">
+          <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">반포고 1학년 수학 2026년 2학기 기말고사 5~8번 문항 요약</caption>
+          <thead>
+            <tr>
+              <th scope="col">문항</th>
+              <th scope="col">배점</th>
+              <th scope="col">출제 단원</th>
+              <th scope="col">정답</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-no">5번</td>
+              <td class="col-pt">[3.8점]</td>
+              <td>집합·복소수 방정식</td>
+              <td class="col-ans">④ 8</td>
+            </tr>
+            <tr>
+              <td class="col-no">6번</td>
+              <td class="col-pt">[3.8점]</td>
+              <td>함수(항등함수)</td>
+              <td class="col-ans">⑤ 13/9</td>
+            </tr>
+            <tr>
+              <td class="col-no">7번</td>
+              <td class="col-pt">[4.0점]</td>
+              <td>명제(필요조건)</td>
+              <td class="col-ans">④ 4</td>
+            </tr>
+            <tr>
+              <td class="col-no">8번</td>
+              <td class="col-pt">[4.2점]</td>
+              <td>함수(역함수)</td>
+              <td class="col-ans">② 5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card qa" aria-labelledby="q2">
+      <span class="q-label">문항 풀이 ①</span>
+      <h2 class="q-title" id="q2">Q. 5번과 6번에서 학생들이 가장 많이 실수하는 함정은?</h2>
+      <p>5번(3.8점)은 중복근과 공통근을 확인하지 않고 바로 근과 계수의 관계를 쓰면 감점 함정에 걸릴 수 있는 문항이고, 6번(3.8점)은 정의역 {a, b}에서 항등함수 조건 f(x)=x를 정확히 세우는 것이 핵심입니다.</p>
+
+      <div class="problem">
+        <div class="problem-head">
+          <span class="problem-no">5번</span>
+          <span class="problem-pt">[3.8점]</span>
+          <span class="problem-topic">집합·복소수 방정식</span>
+        </div>
+        <p class="math">전체집합이 복소수 전체일 때 조건 p: x<sup>3</sup> − 3x<sup>2</sup> − 8 = 0 또는 x<sup>2</sup> − 5x + 2 = 0의 진리집합 P의 모든 원소의 합을 묻습니다.</p>
+        <p class="math">먼저 첫 번째 삼차방정식을 미분해 3x<sup>2</sup> − 6x = 0(x = 0, 2)을 대입하면 모두 0이 아니므로 서로 다른 세 복소근을 갖고, 근과 계수의 관계로 세 근의 합은 3입니다.</p>
+        <p class="math">두 번째 이차방정식도 판별식 D = 25 − 8 = 17 &gt; 0으로 서로 다른 두 실근을 갖고, 두 근의 합은 5입니다.</p>
+        <p class="math">마지막으로 공통근 여부를 확인합니다. x<sup>2</sup> = 5x − 2를 삼차식에 대입해 정리하면 8x − 12 = 0, 즉 x = 3/2인데 이 값을 x<sup>2</sup> − 5x + 2에 넣으면 −13/4로 0이 되지 않아 공통근이 없습니다.</p>
+        <p class="math">따라서 모든 원소의 합은 3 + 5 = 8입니다. <span class="answer-line">정답 ④</span></p>
+      </div>
+
+      <div class="problem">
+        <div class="problem-head">
+          <span class="problem-no">6번</span>
+          <span class="problem-pt">[3.8점]</span>
+          <span class="problem-topic">함수(항등함수)</span>
+        </div>
+        <p class="math">정의역이 {a, b}(a ≠ b)인 함수 f(x) = 3x<sup>2</sup> − 4x + 2가 항등함수가 되려면 f(x) = x가 성립해야 합니다.</p>
+        <p class="math">3x<sup>2</sup> − 4x + 2 = x → 3x<sup>2</sup> − 5x + 2 = 0 → (3x − 2)(x − 1) = 0이므로 x = 1 또는 x = 2/3입니다.</p>
+        <p class="math">따라서 a<sup>2</sup> + b<sup>2</sup> = 1 + 4/9 = 13/9입니다. <span class="answer-line">정답 ⑤</span></p>
+      </div>
+    </section>
+
+    <section class="card qa" aria-labelledby="q3">
+      <span class="q-label">문항 풀이 ②</span>
+      <h2 class="q-title" id="q3">Q. 7번과 8번을 1분 안에 실수 없이 푸는 방법은?</h2>
+      <p>7번(4.0점)은 반드시 수직선에서 포함관계 Q ⊂ P와 등호 성립 여부를 함께 확인해야 하고, 8번(4.2점)은 역함수 식을 다 구하는 대신 f⁻¹(1) 대입 단축법을 쓰면 풀이 시간을 절반 이상 줄일 수 있습니다.</p>
+
+      <div class="problem">
+        <div class="problem-head">
+          <span class="problem-no">7번</span>
+          <span class="problem-pt">[4.0점]</span>
+          <span class="problem-topic">명제(필요조건)</span>
+        </div>
+        <p class="math">조건 p: x<sup>2</sup> + 5x + 6 &gt; 0 → (x+2)(x+3) &gt; 0 → x &lt; −3 또는 x &gt; −2</p>
+        <p class="math">조건 q: 2x + a &gt; 0 → x &gt; −a/2</p>
+        <p class="math">p가 q이기 위한 필요조건이라는 말은 q → p, 즉 집합으로 Q ⊂ P라는 뜻입니다.</p>
+        <p class="math">수직선에서 (−a/2, ∞)가 (−∞, −3) ∪ (−2, ∞) 안에 들어가려면 −a/2 ≥ −2여야 합니다.</p>
+        <p class="math">특히 경계인 −a/2 = −2일 때도 x &gt; −2가 P에 그대로 포함되므로 등호가 성립합니다.</p>
+        <p class="math">따라서 a ≤ 4이고, 실수 a의 최댓값은 4입니다. <span class="answer-line">정답 ④</span></p>
+        <p class="math">실제 시험지 풀이를 보면 답은 맞췄더라도 부등식 이항을 급하게 처리하다 '2x+a ≥ x<sup>2</sup>+5x+6'처럼 잘못된 중간식을 적는 경우가 많습니다. 서답형에서는 이런 중간식 오류만으로도 부분 감점이 되므로 반드시 수직선으로 먼저 확인하는 습관이 중요합니다.</p>
+      </div>
+
+      <div class="problem">
+        <div class="problem-head">
+          <span class="problem-no">8번</span>
+          <span class="problem-pt">[4.2점]</span>
+          <span class="problem-topic">함수(역함수)</span>
+        </div>
+        <span class="sub-title">정석 풀이</span>
+        <p class="math">t = 3x + 2로 치환하면 x = (t − 2)/3이므로 f(t) = 5(t − 2)/3 − 4 = (5t − 22)/3입니다.</p>
+        <p class="math">역함수를 구하면 y = (5x − 22)/3 → 3y + 22 = 5x → x = (3y + 22)/5이므로 f⁻¹(x) = (3/5)x + 22/5입니다.</p>
+        <p class="math">따라서 a + b = 3/5 + 22/5 = 25/5 = 5입니다. <span class="answer-line">정답 ②</span></p>
+
+        <span class="sub-title">시간 단축 풀이</span>
+        <p class="math">f⁻¹(5x − 4) = 3x + 2임을 바로 이용합니다. 구하는 값은 a + b = f⁻¹(1)이므로 5x − 4 = 1, 즉 x = 1을 대입하면 f⁻¹(1) = 3(1) + 2 = 5가 10초 만에 나옵니다.</p>
+      </div>
+    </section>
+  </article>
+
+  <aside class="cta" aria-label="상담 안내">
+    <h2>서초동 최상위학원 반포고 수학반</h2>
+    <p class="cta-sub">장래만T 3시간 직강 · 소수정예 밀착 관리 · 무한 보충수업</p>
+    <h3>12월 겨울방학 특강 등록 혜택</h3>
+    <ol>
+      <li>첫 달 수강료 20% 할인</li>
+      <li>무료 수업 1회 체험</li>
+      <li>수학 과목 무료 수업 1회</li>
+      <li>영문법 특강 무료</li>
+    </ol>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="tel:010-5390-5714">전화 상담 010-5390-5714</a>
+      <a class="btn btn-outline" href="https://choisangwi-academy.github.io/#columns">다른 칼럼 보기 →</a>
+    </div>
+    <p class="cta-info">상담 문의: 010-5390-5714 (24시간 상담 가능) · 서울 서초구 서초동 (서초동 최상위학원)</p>
+  </aside>
+
+  <p class="foot">© 서초동 최상위학원 · <a href="https://choisangwi-academy.github.io/">choisangwi-academy.github.io</a></p>
+</main>
+
+</body>
+</html>
