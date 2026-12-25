@@ -1147,36 +1147,37 @@ section {
 
 @media (min-width: 760px) {
   .principal-grid {
-    grid-template-columns: 132px 1fr;
-    gap: 22px;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
     align-items: start;
   }
 }
 
+/* 원장 프로필 사진 카드 — 하단 문구·검색창·금색 테두리가 잘리지 않는 둥근 정사각형 */
 .principal-emblem {
-  width: 128px;
-  height: 128px;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
   margin: 0 auto;
   flex: 0 0 auto;
   overflow: hidden;
   padding: 0;
-  border-radius: 50%;
+  border-radius: 20px;
   background: linear-gradient(150deg, #B91C1C 0%, #991B1B 60%, #7F1D1D 100%);
-  border: 4px solid #F4C542;
-  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.25), inset 0 0 0 2px #FFFFFF;
+  border: 3px solid #F4C542;
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.25);
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
   text-align: center;
   line-height: 1.1;
 }
 
 .principal-emblem img {
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
   object-fit: cover;
   object-position: 50% 50%;
@@ -2473,7 +2474,7 @@ section {
 
       <div class="principal-grid">
         <div class="principal-emblem">
-          <img src="assets/principal-woo.jpg" alt="최상위학원 우명이 원장" width="128" height="128">
+          <img src="assets/principal-woo.jpg?v=20261225b" alt="최상위학원 우명이 원장" width="240" height="240">
         </div>
 
         <div class="principal-body">
