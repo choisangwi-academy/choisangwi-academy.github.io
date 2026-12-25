@@ -1158,6 +1158,8 @@ section {
   height: 128px;
   margin: 0 auto;
   flex: 0 0 auto;
+  overflow: hidden;
+  padding: 0;
   border-radius: 50%;
   background: linear-gradient(150deg, #B91C1C 0%, #991B1B 60%, #7F1D1D 100%);
   border: 4px solid #F4C542;
@@ -1170,6 +1172,14 @@ section {
   gap: 1px;
   text-align: center;
   line-height: 1.1;
+}
+
+.principal-emblem img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 50%;
 }
 
 .pe-role {
@@ -2462,10 +2472,8 @@ section {
       </svg>
 
       <div class="principal-grid">
-        <div class="principal-emblem" aria-hidden="true">
-          <span class="pe-role">원장</span>
-          <span class="pe-name">우명이</span>
-          <span class="pe-sub">최상위학원</span>
+        <div class="principal-emblem">
+          <img src="assets/principal-woo.jpg" alt="최상위학원 우명이 원장" width="128" height="128">
         </div>
 
         <div class="principal-body">
