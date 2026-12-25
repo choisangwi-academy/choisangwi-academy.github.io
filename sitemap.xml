@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://choisangwi-academy.github.io/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -25,5 +25,9 @@
   <url>
     <loc>https://choisangwi-academy.github.io/columns/seoun1-eng-2026-final-q1-q5.html</loc>
     <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://choisangwi-academy.github.io/columns/seocho-math.html</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>
