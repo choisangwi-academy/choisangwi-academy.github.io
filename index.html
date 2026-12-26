@@ -2332,6 +2332,362 @@ section {
   max-width: 420px;
 }
 
+
+/* REVIEWS — 실제 성적 향상 & 수강 후기 */
+.reviews {
+  padding: 26px 0 6px;
+}
+
+.reviews-panel {
+  background: #FFFFFF;
+  border: 2px solid var(--gold);
+  border-radius: 22px;
+  padding: 24px 14px 18px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.reviews-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--xmas-red) 0%, var(--xmas-gold) 50%, var(--xmas-green) 100%);
+}
+
+.reviews-head {
+  text-align: center;
+  margin: 4px 0 14px;
+}
+
+.reviews-tag {
+  display: inline-block;
+  background: #FFFFFF;
+  color: var(--gold-text);
+  border: 1.5px solid var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.reviews-head .sec-title {
+  margin-bottom: 6px;
+}
+
+.reviews-head .sec-desc {
+  margin: 0 auto;
+  max-width: 720px;
+  word-break: keep-all;
+}
+
+.rv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .rv-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .rv-card-diff {
+    grid-column: 1 / -1;
+  }
+}
+
+.rv-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 12px;
+  min-width: 0;
+}
+
+.rv-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.rv-card-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.rv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.rv-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+  padding: 9px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #FFFFFF;
+  min-width: 0;
+}
+
+.rv-row-perfect {
+  border-color: var(--gold);
+}
+
+.rv-who {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.rv-score {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.rv-score strong {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.rv-row-perfect .rv-score strong {
+  color: var(--xmas-red);
+}
+
+.rv-arrow {
+  color: var(--gold-text);
+  font-weight: 800;
+  margin: 0 1px;
+}
+
+.rv-up {
+  display: inline-block;
+  background: var(--xmas-red);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 2px 7px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.rv-hs-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.rv-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 5px 9px;
+  min-width: 0;
+}
+
+.rv-stat-total {
+  border-color: var(--xmas-red);
+}
+
+.rv-stat-num {
+  font-family: 'Barlow Condensed', 'Do Hyeon', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.rv-stat-num span {
+  font-size: 12px;
+  color: var(--xmas-red);
+  margin-left: 2px;
+}
+
+.rv-stat-total .rv-stat-num {
+  color: var(--xmas-red);
+}
+
+.rv-stat-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.rv-mini-label {
+  margin: 0 0 7px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-text);
+}
+
+.rv-hs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (min-width: 560px) {
+  .rv-hs-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rv-hs-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 8px;
+  background: #FFFFFF;
+  min-width: 0;
+}
+
+.rv-hs-score {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.rv-hs-score strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.rv-card-diff {
+  border-color: var(--navy);
+}
+
+.rv-diff-lead {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--xmas-red);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.rv-diff-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 560px) {
+  .rv-diff-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .rv-diff-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.rv-diff-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: #FFFFFF;
+  min-width: 0;
+}
+
+.rv-diff-list strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.rv-diff-list span {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.rv-review-slot {
+  margin-top: 12px;
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+}
+
+.rv-slot-badge {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  padding: 3px 12px;
+  background: #FFFFFF;
+}
+
+.rv-slot-text {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.55;
+  max-width: 640px;
+  word-break: keep-all;
+}
+
+.rv-call-btn {
+  min-width: 220px;
+  max-width: 100%;
+  margin-top: 2px;
+}
 </style>
 </head>
 <body>
@@ -3021,6 +3377,145 @@ section {
         </table>
       </div>
       <p class="hall-note">※ 위 기록은 2011~2026년 최상위학원 실제 합격·성적 기록이며, 학생 이름은 모두 가운데 글자를 ○로 가려 표기했습니다.</p>
+    </div>
+  </section>
+
+  <!-- 실제 성적 향상 & 수강 후기 -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="reviews-panel">
+      <div class="reviews-head">
+        <span class="reviews-tag">📈 실제 성적 향상 기록</span>
+        <h2 class="sec-title" id="reviews-title">실제 성적 향상 &amp; 수강 후기</h2>
+        <p class="sec-desc">원장이 직접 확인한 재원생들의 실제 내신·모의고사 성적 향상 기록입니다. 점수는 모두 실제 학생 기록 그대로 담았습니다.</p>
+      </div>
+
+      <div class="rv-grid">
+        <article class="rv-card">
+          <h3 class="rv-card-title">중등 영어 <span class="rv-card-sub">서운중 · 서일중</span></h3>
+          <ul class="rv-list">
+            <li class="rv-row">
+              <span class="rv-who">서운중2 영어</span>
+              <span class="rv-score">80점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>100점</strong></span>
+              <span class="rv-up">+20점</span>
+            </li>
+            <li class="rv-row">
+              <span class="rv-who">서운중2 영어</span>
+              <span class="rv-score">70점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>98점</strong></span>
+              <span class="rv-up">+28점</span>
+            </li>
+            <li class="rv-row">
+              <span class="rv-who">서운중3 영어</span>
+              <span class="rv-score">75점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>97점</strong></span>
+              <span class="rv-up">+22점</span>
+            </li>
+            <li class="rv-row">
+              <span class="rv-who">서운중3 영어</span>
+              <span class="rv-score">82점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>97점</strong></span>
+              <span class="rv-up">+15점</span>
+            </li>
+            <li class="rv-row">
+              <span class="rv-who">서일중2 영어</span>
+              <span class="rv-score">80점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>96점</strong></span>
+              <span class="rv-up">+16점</span>
+            </li>
+            <li class="rv-row rv-row-perfect">
+              <span class="rv-who">서일중3 영어</span>
+              <span class="rv-score"><strong>4회 연속 100점</strong></span>
+            </li>
+            <li class="rv-row rv-row-perfect">
+              <span class="rv-who">서일중3 영어</span>
+              <span class="rv-score"><strong>3회 연속 100점</strong></span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="rv-card">
+          <h3 class="rv-card-title">고등 영어 <span class="rv-card-sub">서초고 · 상문고 · 반포고 · 서울고 · 15년 내신 대비</span></h3>
+          <p class="rv-mini-label">전국모고 영어 실적</p>
+          <div class="rv-hs-stats">
+            <div class="rv-stat">
+              <span class="rv-stat-num">48<span>명</span></span>
+              <span class="rv-stat-label">전국모고 영어 1등급</span>
+            </div>
+            <div class="rv-stat">
+              <span class="rv-stat-num">34<span>명</span></span>
+              <span class="rv-stat-label">전국모고 영어 2등급</span>
+            </div>
+            <div class="rv-stat rv-stat-total">
+              <span class="rv-stat-num">82<span>명</span></span>
+              <span class="rv-stat-label">1·2등급 합계</span>
+            </div>
+          </div>
+          <p class="rv-mini-label">실제 내신 향상 9건</p>
+          <ul class="rv-hs-list">
+            <li class="rv-hs-item">
+              <span class="rv-hs-score">52점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>75점</strong></span>
+              <span class="rv-up">+23점</span>
+            </li>
+            <li class="rv-hs-item">
+              <span class="rv-hs-score">48점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>65점</strong></span>
+              <span class="rv-up">+17점</span>
+            </li>
+            <li class="rv-hs-item">
+              <span class="rv-hs-score">65점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>80점</strong></span>
+              <span class="rv-up">+15점</span>
+            </li>
+            <li class="rv-hs-item">
+              <span class="rv-hs-score">75점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>85점</strong></span>
+              <span class="rv-up">+10점</span>
+            </li>
+            <li class="rv-hs-item">
+              <span class="rv-hs-score">76점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>87점</strong></span>
+              <span class="rv-up">+11점</span>
+            </li>
+            <li class="rv-hs-item">
+              <span class="rv-hs-score">79점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>86점</strong></span>
+              <span class="rv-up">+7점</span>
+            </li>
+            <li class="rv-hs-item">
+              <span class="rv-hs-score">78점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>86점</strong></span>
+              <span class="rv-up">+8점</span>
+            </li>
+            <li class="rv-hs-item">
+              <span class="rv-hs-score">80점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>88점</strong></span>
+              <span class="rv-up">+8점</span>
+            </li>
+            <li class="rv-hs-item">
+              <span class="rv-hs-score">81점 <span class="rv-arrow" aria-hidden="true">→</span> <strong>90점</strong></span>
+              <span class="rv-up">+9점</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="rv-card rv-card-diff">
+          <h3 class="rv-card-title">대형학원 반과 다른 점</h3>
+          <p class="rv-diff-lead">질문 못 하고 앉아 있다 오는 대형 반 대신,</p>
+          <ul class="rv-diff-list">
+            <li>
+              <strong>원장 15년 직강</strong>
+              <span>강사 편차 0</span>
+            </li>
+            <li>
+              <strong>소수정예</strong>
+              <span>학생별 집중관리</span>
+            </li>
+            <li>
+              <strong>무한보충</strong>
+              <span>이해될 때까지 1:1 질문·오답 클리닉</span>
+            </li>
+            <li>
+              <strong>질문교실</strong>
+              <span>개인별 무료 질문교실 운영</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="rv-review-slot">
+        <span class="rv-slot-badge">💬 실제 수강 후기</span>
+        <p class="rv-slot-text">재원생 · 학부모님 실제 수강 후기는 순차 업데이트 중입니다. 무료 학습 진단·1회 무료 수업 후 직접 확인하세요.</p>
+        <a class="btn btn-gold rv-call-btn" href="tel:010-5390-5714">010-5390-5714 상담하기</a>
+      </div>
     </div>
   </section>
 
