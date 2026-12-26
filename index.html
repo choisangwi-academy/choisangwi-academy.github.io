@@ -2688,6 +2688,225 @@ section {
   max-width: 100%;
   margin-top: 2px;
 }
+/* GRADUATE REVIEWS — 졸업생 실제 영어 수강 후기 (independent section #graduate-reviews) */
+.grad-reviews {
+  padding: 14px 0 6px;
+}
+
+.grad-panel {
+  background: linear-gradient(165deg, #0F2544 0%, #16305A 62%, #0F2544 100%);
+  border: 2px solid #C89B3C;
+  border-radius: 22px;
+  padding: 24px 14px 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.grad-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #C89B3C 0%, #E6C87E 50%, #C89B3C 100%);
+}
+
+.grad-head {
+  text-align: center;
+  margin: 4px 0 16px;
+}
+
+.grad-tag {
+  display: inline-block;
+  background: rgba(200, 155, 60, 0.14);
+  color: #F0D28C;
+  border: 1.5px solid #C89B3C;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.grad-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.grad-title-schools {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #E6C87E;
+}
+
+.grad-desc {
+  margin: 0 auto;
+  max-width: 720px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #DCE3F0;
+  word-break: keep-all;
+}
+
+.grad-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .grad-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.grad-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-top: 4px solid #C89B3C;
+  border-radius: 16px;
+  padding: 16px 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.grad-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.grad-result {
+  display: inline-block;
+  background: #0F2544;
+  color: #FFFFFF;
+  border: 1.5px solid #C89B3C;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  padding: 4px 11px;
+  border-radius: 999px;
+  word-break: keep-all;
+}
+
+.grad-subject {
+  display: inline-block;
+  background: #FFFFFF;
+  color: #0F2544;
+  border: 1.5px solid #C89B3C;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.grad-who {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  color: #0F2544;
+}
+
+.grad-who strong {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.grad-who span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.grad-block {
+  min-width: 0;
+}
+
+.grad-label {
+  margin: 0 0 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #8A6416;
+  letter-spacing: 0.01em;
+}
+
+.grad-label::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 2px;
+  background: #C89B3C;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.grad-quote {
+  margin: 0;
+  background: #F4F6FA;
+  border-left: 3px solid #0F2544;
+  border-radius: 0 10px 10px 0;
+  padding: 10px 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #1F2937;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.grad-advice {
+  margin: 0;
+  background: #FFF9EC;
+  border-left: 3px solid #C89B3C;
+  border-radius: 0 10px 10px 0;
+  padding: 10px 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #0F2544;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.grad-foot {
+  margin: 12px auto 0;
+  max-width: 760px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #CBD5E1;
+  word-break: keep-all;
+}
+
+@media (min-width: 760px) {
+  .grad-title {
+    font-size: 28px;
+  }
+
+  .grad-title-schools {
+    font-size: 18px;
+  }
+}
 </style>
 </head>
 <body>
@@ -3516,6 +3735,85 @@ section {
         <p class="rv-slot-text">재원생 · 학부모님 실제 수강 후기는 순차 업데이트 중입니다. 무료 학습 진단·1회 무료 수업 후 직접 확인하세요.</p>
         <a class="btn btn-gold rv-call-btn" href="tel:010-5390-5714">010-5390-5714 상담하기</a>
       </div>
+    </div>
+  </section>
+
+  <!-- 졸업생 실제 영어 수강 후기 (독립 섹션) -->
+  <section class="grad-reviews" id="graduate-reviews" aria-labelledby="grad-reviews-title">
+    <div class="grad-panel">
+      <div class="grad-head">
+        <span class="grad-tag">🎓 졸업생 실제 후기</span>
+        <h2 class="grad-title" id="grad-reviews-title">졸업생 실제 영어 수강 후기<span class="grad-title-schools">— 하나고 · 대원외고 · 영재고 · 고려대</span></h2>
+        <p class="grad-desc">최상위학원 영어 수업을 들은 선배들이 직접 남긴 실제 후기입니다. 후배들에게 전하는 솔직한 이야기를 그대로 담았습니다.</p>
+      </div>
+
+      <div class="grad-grid">
+        <article class="grad-card">
+          <div class="grad-card-top">
+            <span class="grad-result">하나고 합격</span>
+            <span class="grad-subject">영어</span>
+          </div>
+          <p class="grad-who"><strong>차○호</strong><span>서일중3 졸업 · 최상위학원 영어</span></p>
+          <div class="grad-block">
+            <p class="grad-label">학원 좋았던 점</p>
+            <blockquote class="grad-quote">“암기를 정말 꼼꼼하고 완벽하게 할 수 있어서 어떤 문제라도 대비할 수 있었습니다.”</blockquote>
+          </div>
+          <div class="grad-block">
+            <p class="grad-label">후배에게 한마디</p>
+            <p class="grad-advice">“입시가 힘들고 막막할 때도 있지만 목표를 향해 꾸준히 노력하면 해낼 수 있을거야! 힘내!!”</p>
+          </div>
+        </article>
+
+        <article class="grad-card">
+          <div class="grad-card-top">
+            <span class="grad-result">대원외고 합격</span>
+            <span class="grad-subject">영어</span>
+          </div>
+          <p class="grad-who"><strong>황○온</strong><span>서일중3 졸업 · 최상위학원 영어</span></p>
+          <div class="grad-block">
+            <p class="grad-label">학원 좋았던 점</p>
+            <blockquote class="grad-quote">“시험 범위 전체에 대해서 반복 학습으로 꼼꼼하게 대비할 수 있다는 점이 가장 마음에 들었습니다!! 강추합니다 ㅎㅎ”</blockquote>
+          </div>
+          <div class="grad-block">
+            <p class="grad-label">후배에게 한마디</p>
+            <p class="grad-advice">“모르는 거 있으면 많이 여쭤보면서, 스트레스 받지 말고 잘 준비하세요! 화이팅~~”</p>
+          </div>
+        </article>
+
+        <article class="grad-card">
+          <div class="grad-card-top">
+            <span class="grad-result">영재고 합격</span>
+            <span class="grad-subject">영어</span>
+          </div>
+          <p class="grad-who"><strong>심○원</strong><span>서운중3 졸업 · 최상위학원 영어</span></p>
+          <div class="grad-block">
+            <p class="grad-label">학원 좋았던 점</p>
+            <blockquote class="grad-quote">“모르는 부분이 있을 때마다 선생님들께서 친절하고 꼼꼼하게 알려주신 덕분에, 평소 자신이 없었던 영어 과목에서도 좋은 내신 성적을 받을 수 있었습니다!”</blockquote>
+          </div>
+          <div class="grad-block">
+            <p class="grad-label">후배에게 한마디</p>
+            <p class="grad-advice">“입시와 내신에 있어 시험을 볼 때 너무 긴장하지 않는 것이 가장 중요하다고 생각합니다. 결과에 대한 부담보다는 지금까지 자신이 노력해 온 과정을 믿고, 시험장에서 차분하게 자신의 실력을 발휘한다면 좋은 결과가 있을 거라고 생각합니다. 모두 파이팅입니다!”</p>
+          </div>
+        </article>
+
+        <article class="grad-card">
+          <div class="grad-card-top">
+            <span class="grad-result">고려대 국어국문학과 합격</span>
+            <span class="grad-subject">영어</span>
+          </div>
+          <p class="grad-who"><strong>송○훈</strong><span>서초고3 졸업 · 최상위학원 영어</span></p>
+          <div class="grad-block">
+            <p class="grad-label">학원 좋았던 점</p>
+            <blockquote class="grad-quote">“충분한 자료와 학교별 내신에 적합한 수업이 좋았습니다. 또, 수업을 통해 어법과 단어에 대한 확실한 기본기와 그를 바탕으로 한 구문 해석 능력을 기를 수 있었습니다.”</blockquote>
+          </div>
+          <div class="grad-block">
+            <p class="grad-label">후배에게 한마디</p>
+            <p class="grad-advice">“목표를 확실하게 정하고 최선을 다해 열심히 공부한다면 누구든지 성공할 수 있습니다. 입시 제도의 계속된 변화 속에서도 흔들리지 않고 학업에 집중하는 모습이 멋있습니다!”</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="grad-foot">※ 졸업생 후기는 실제 수강생이 직접 작성한 원문 그대로이며, 개인정보 보호를 위해 학생 이름은 가운데 글자를 ○로 표기했습니다.</p>
     </div>
   </section>
 
